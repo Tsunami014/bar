@@ -78,6 +78,7 @@ Singleton { id: root
             property string primary: "#7ca1f2"
             property string secondary: "#9aa5ce"
             property string tertiary: "#c099ff"
+            property var background: ["#ff966c", "#b8db87", "#89ddff", "#7ca1f2", "#c099ff"]
             property string red: "#ff757f"
             property string orange: "#ff966c"
             property string yellow: "#ffc777"
@@ -106,6 +107,7 @@ Singleton { id: root
     readonly property color colPrimary: pal.primary
     readonly property color colSecondary: pal.secondary
     readonly property color colTertiary: pal.tertiary
+    readonly property var colBackground: pal.background
 
     // Font
     readonly property string fontFamily: "Ubuntu Nerd Font"
