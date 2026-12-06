@@ -6,6 +6,11 @@ import QtQuick
 Singleton { id: root
     property string ico: ""
 
+    readonly property string summary: free + " (" + (used == -1 ? "-" : used) + "%)"
+    readonly property string title: "Used / Total"
+    readonly property var rows: mounts
+    readonly property var footer: [{ label: "Free (/)", value: diskFree }]
+
     property string free: "-"
     //! Used percentage
     property int used: -1

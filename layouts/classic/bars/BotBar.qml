@@ -33,15 +33,8 @@ PanelWindow {
         color: "transparent"
         visible: true
 
-        function colAt(i) {
-            return marea.expand && content.item && content.item.columns
-                ? content.item.columns[i] : null
-        }
         mask: Region {
-            Region { item: panelWin.colAt(0) }
-            Region { item: panelWin.colAt(1) }
-            Region { item: panelWin.colAt(2) }
-            Region { item: panelWin.colAt(3) }
+            regions: marea.expand && content.item ? content.item.maskRegions : []
         }
 
         // just sizes/positions the columns, they draw the panel themselves
@@ -64,14 +57,6 @@ PanelWindow {
                 sourceComponent: Bottom {
                     area: marea
                     full: marea.forcexpand
-                    Component.onCompleted: {
-                        modules.forEach(child => {
-                            if (child.proc) {
-                                child.proc.started.connect(() => marea.opaqueCounts += 1)
-                                child.proc.exited.connect(() => marea.opaqueCounts -= 1)
-                            }
-                        })
-                    }
                 }
             }
         }

@@ -6,6 +6,11 @@ import QtQuick
 Singleton { id: root
     property string ico: ""
 
+    readonly property string summary: (usage == -1 ? "-" : usage) + "%"
+    readonly property string title: "Top processes"
+    readonly property var rows: topProcs
+    readonly property var footer: temp !== "" ? [{ label: "Temp", value: temp }] : []
+
     property real usage: -1
     property real lastCpuTotal: 0
     property real lastCpuIdle: 0

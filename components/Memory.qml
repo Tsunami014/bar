@@ -6,6 +6,12 @@ import QtQuick
 Singleton { id: root
     property string ico: ""
 
+    readonly property string summary: usage + "%"
+    readonly property string title: "Top processes"
+    readonly property var rows: topProcs
+    readonly property var footer: [{ label: "Used / Total",
+        value: usedGb.toFixed(1) + " / " + totalGb.toFixed(1) + " GiB" }]
+
     property int usage: 0
     property real usedGb: 0
     property real totalGb: 0
