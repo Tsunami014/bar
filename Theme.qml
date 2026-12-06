@@ -6,6 +6,7 @@ import QtQuick.Window
 
 Singleton { id: root
     readonly property string paletteName: pal.name
+    readonly property string layout: pal.layout
     readonly property color colPalette: pal.button
 
     readonly property var palettes: idx.palettes.length > 0
@@ -63,6 +64,7 @@ Singleton { id: root
             onVariantChanged: if (!root.pending) root.wanted = variant
 
             // Fallbacks
+            property string layout: ""
             property int variant: 1
             property int count: 4
             property string name: "Spacey"

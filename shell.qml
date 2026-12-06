@@ -1,16 +1,11 @@
 //@ pragma UseQApplication
 import QtQuick
-import QtQuick.Layouts
 import Quickshell
-import Quickshell.Wayland
 import Niri
 
-// Every possible layout
 import "layouts/classic" as Classic
 
-ShellRoot{
-    id: root
-
+ShellRoot { id: root
     Niri {
         id: niri
         Component.onCompleted: connect()
@@ -21,8 +16,8 @@ ShellRoot{
         }
     }
 
-    Loader {
-        sourceComponent: classic
-    }
-    Component { id: classic;  Classic.Main {} }
+    readonly property var layouts: ["classic"]
+    readonly property string layout: layouts.includes(Theme.layout) ? Theme.layout : "classic"
+
+    LazyLoader { active: root.layout === "classic"; Classic.Main {} }
 }
