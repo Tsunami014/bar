@@ -1,6 +1,5 @@
 import QtQuick
 import Quickshell
-import Quickshell.Io
 import "../../.."
 import "../sides/"
 import "../../../modules/base/"
@@ -31,12 +30,6 @@ PanelWindow {
             allowhover: 0
         }
     }
-    Process {
-        id: outerproc
-        running: false
-        property string cmd: ""
-        command: ['sh', '-c', cmd]
-    }
     Rectangle {
         id: rect
         opacity: marea.expand ? 1 : 0
@@ -62,8 +55,7 @@ PanelWindow {
                 anchors.bottomMargin: Theme.snap(Theme.barPadding/2)
                 color: Theme.colBg
                 Component.onDestruction: {
-                    outerproc.cmd = exitproc;
-                    outerproc.running = true;
+                    Quickshell.execDetached(["sh", "-c", exitproc])
                 }
             }
         }
