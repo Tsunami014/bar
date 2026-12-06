@@ -6,6 +6,8 @@ import "../modules/base/"
 
 PanelWindow {
     id: bar
+    property real insetLeft: 0
+    property real insetRight: 0
     anchors { bottom: true; left: true; right: true }
     exclusiveZone: Theme.barBaseSze
     implicitHeight: Theme.barBaseSze
@@ -47,7 +49,7 @@ PanelWindow {
             id: mainR
             visible: marea.expand
             anchors.bottom: parent.bottom
-            x: Theme.snap((parent.width - width + Theme.rightBarWidth - Theme.leftBarWidth) / 2)
+            x: Theme.snap((parent.width - width + bar.insetRight - bar.insetLeft) / 2)
             width: content.item ? content.item.width : 0
             height: content.item ? content.item.height : 0
             opacity: marea.opaque ? 1 : 0

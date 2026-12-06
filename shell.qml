@@ -19,10 +19,10 @@ ShellRoot{
         }
     }
 
-    LeftBar{}
-    RightBar{}
-    TopBar{}
-    BotBar{}
+    LeftBar { id: leftBar }
+    RightBar { id: rightBar }
+    TopBar { insetLeft: leftBar.exclusiveZone; insetRight: rightBar.exclusiveZone }
+    BotBar { insetLeft: leftBar.exclusiveZone; insetRight: rightBar.exclusiveZone }
 
     CornerBar {
         anchors {

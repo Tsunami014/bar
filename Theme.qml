@@ -113,8 +113,8 @@ Singleton { id: root
     readonly property string fontFamily: "Ubuntu Nerd Font"
     readonly property int fontSize: 16
 
-    // Display scale, fed in by LeftBar from its window
-    property real dpr: 1
+    readonly property real dpr: Screen.devicePixelRatio
+    Component.onCompleted: { console.log(dpr) }
 
     // Smallest whole number of logical px that is also whole device px (4 at 1.25x, 2 at 1.5x, 1 at 1x/2x)
     readonly property int pxStep: {
@@ -140,11 +140,6 @@ Singleton { id: root
     readonly property double borderWidth: 2.5
     readonly property int barBorder: align(4)
     readonly property int creamWidth: 3
-
-    // Properties that need to be used in multiple places
-    readonly property int leftBarWidth: align(fontSize*2.5 + barPadding*2)
-    readonly property int rightBarWidth: barBaseSze
-    readonly property int topBarOpen: align(fontSize*1.5 + barPadding*2)
 
     // Misc
     property bool expandLock: false

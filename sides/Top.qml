@@ -7,6 +7,8 @@ import "../modules/top/"
 
 Rectangle {
     property string exitproc: "kill -CONT $(pidof swayidle)"
+    property real insetLeft: 0
+    property real insetRight: 0
     // left
     RowLayout {
         id: tleft
@@ -36,7 +38,7 @@ Rectangle {
         id: tcentre
         anchors.verticalCenter: parent.verticalCenter
         anchors.horizontalCenter: parent.horizontalCenter
-        anchors.horizontalCenterOffset: Theme.snap((Theme.leftBarWidth - Theme.rightBarWidth) / -2)
+        anchors.horizontalCenterOffset: Theme.snap((insetLeft - insetRight) / -2)
         height: parent.height - 6
         spacing: Theme.barSpacing*2
 

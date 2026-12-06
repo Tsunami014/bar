@@ -13,7 +13,11 @@ PanelWindow {
         right: true
     }
 
-    exclusiveZone: marea.expand ? Theme.topBarOpen : Theme.barBaseSze
+    readonly property int openHeight: Theme.align(Theme.fontSize*1.5 + Theme.barPadding*2)
+    property real insetLeft: 0
+    property real insetRight: 0
+
+    exclusiveZone: marea.expand ? openHeight : Theme.barBaseSze
     implicitHeight: exclusiveZone
 
     color: Theme.colTransparent
@@ -51,6 +55,8 @@ PanelWindow {
             anchors.fill: parent
             active: marea.expand
             sourceComponent: Top {
+                insetLeft: bar.insetLeft
+                insetRight: bar.insetRight
                 anchors.fill: parent
                 anchors.topMargin: Theme.snap(Theme.barPadding/2)
                 anchors.bottomMargin: Theme.snap(Theme.barPadding/2)

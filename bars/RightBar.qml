@@ -12,7 +12,7 @@ PanelWindow {
         right: true
     }
 
-    exclusiveZone: Theme.rightBarWidth
+    exclusiveZone: Theme.barBaseSze
     implicitWidth: Theme.barBaseSze+Theme.barRound
     color: Theme.colTransparent
 

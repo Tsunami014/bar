@@ -11,10 +11,8 @@ PanelWindow {
         left: true
     }
 
-    exclusiveZone: Theme.leftBarWidth
+    exclusiveZone: Theme.align(Theme.fontSize*2.5 + Theme.barPadding*2)
     implicitWidth: exclusiveZone
-
-    Binding { target: Theme; property: "dpr"; value: bar.devicePixelRatio }
 
     color: Theme.colBg
     Left{
