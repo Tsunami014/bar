@@ -1,7 +1,7 @@
 import QtQuick
 import Quickshell
-import "../modules/base"
-import ".."
+import "../../../modules/base"
+import "../../.."
 
 PanelWindow {
     id: pw

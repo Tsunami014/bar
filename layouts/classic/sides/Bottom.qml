@@ -1,9 +1,9 @@
 import QtQuick
 import QtQuick.Layouts
-import ".."
-import "../components"
-import "../modules/base"
-import "../modules/bottom"
+import "../../.."
+import "../../../components"
+import "../../../modules/base"
+import "../../../modules/bottom"
 
 Item {
     id: top

@@ -1,9 +1,9 @@
 import QtQuick
 import QtQuick.Layouts
-import ".."
-import "../components/"
-import "../modules/"
-import "../modules/top/"
+import "../../.."
+import "../../../components/"
+import "../../../modules/"
+import "../../../modules/top/"
 
 Rectangle {
     property string exitproc: "kill -CONT $(pidof swayidle)"

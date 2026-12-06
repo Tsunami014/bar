@@ -1,8 +1,8 @@
 import QtQuick
 import Quickshell
-import ".."
+import "../../.."
 import "../sides/"
-import "../modules/base/"
+import "../../../modules/base/"
 
 PanelWindow {
     id: bar

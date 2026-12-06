@@ -1,9 +1,9 @@
 import Quickshell
 import QtQuick
 import QtQuick.Layouts
-import ".."
-import "../components"
-import "../modules/right"
+import "../../.."
+import "../../../components"
+import "../../../modules/right"
 
 ColumnLayout {
     id: middle
