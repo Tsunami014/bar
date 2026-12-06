@@ -13,8 +13,10 @@ ColumnLayout { id: root
     Repeater {
         model: SystemTray.items
 
-        LeftBubble {
+        Bubble {
             id: b
+            Layout.fillWidth: true
+            Layout.alignment: Qt.AlignHCenter
             type: root.type
             col: modelData.status == Status.NeedsAttention ? Theme.colTertiary :
                 modelData.status == Status.Active ? Theme.colPrimary : Theme.colSecondary

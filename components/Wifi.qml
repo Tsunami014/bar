@@ -23,7 +23,7 @@ Singleton { id: root
     property string wifiText: ""
     readonly property bool scanning: wifiRescan.running
 
-    function refreshDetails() {
+    function refresh() {
         if (!wifiScan.running && !wifiRescan.running) wifiScan.running = true
     }
 
@@ -50,7 +50,7 @@ Singleton { id: root
     // Connection status changed
     onActiveChanged: {
         wifiText = ""
-        if (active) refreshDetails()
+        if (active) refresh()
     }
 
     property string ico: linked ? (
@@ -61,6 +61,15 @@ Singleton { id: root
         "󰤨"
     ) : "󰤮"
 
+    readonly property string info: wifiText
+    readonly property var switches: [{
+        title: enabled ? name + (linked ? "\n" + strength + "% strength" : "") : "-",
+        on: enabled, run: toggle
+    }]
+    readonly property var actions: [
+        { text: scanning ? "Scanning..." : "Rescan Wifi", run: rescan, lit: scanning },
+        { text: "Wifi Settings", run: open }
+    ]
 
     // Cached list
     Process {
@@ -85,7 +94,7 @@ Singleton { id: root
         target: Networking
         function onWifiEnabledChanged() {
             root.wifiText = ""
-            if (Networking.wifiEnabled) root.refreshDetails()
+            if (Networking.wifiEnabled) root.refresh()
         }
     }
 

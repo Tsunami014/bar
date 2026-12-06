@@ -12,6 +12,8 @@ Singleton { id: root
     property string batteryExtra: ""
     property bool batteryCharging: false
 
+    readonly property string info: batChargeStatus + "\n" + batteryLevel + "%\n" + batteryExtra
+
     property color col: batteryCharging ? (
         batteryLevel <= 10 ? Theme.colRed :
         batteryLevel <= 20 ? Theme.colOrange :
