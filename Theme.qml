@@ -114,7 +114,6 @@ Singleton { id: root
     readonly property int fontSize: 16
 
     readonly property real dpr: Screen.devicePixelRatio
-    Component.onCompleted: { console.log(dpr) }
 
     // Smallest whole number of logical px that is also whole device px (4 at 1.25x, 2 at 1.5x, 1 at 1x/2x)
     readonly property int pxStep: {
