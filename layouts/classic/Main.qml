@@ -1,19 +1,51 @@
+import QtQuick
 import Quickshell
+import "../../modules/bar"
 import "bars"
+import "sides"
+import "../.."
 
 Scope {
-    RightBar { id: rightBar }
-    LeftBar { id: leftBar }
-    BotBar { insetLeft: leftBar.exclusiveZone; insetRight: rightBar.exclusiveZone }
-    TopBar { insetLeft: leftBar.exclusiveZone; insetRight: rightBar.exclusiveZone }
-
-    // The frame
-    CornerBar { anchors { top: true; left: true } }
-    CornerBar { anchors { top: true; right: true } rx: 1 }
-    CornerBar { anchors { bottom: true; left: true } ry: 1 }
-    CornerBar { anchors { bottom: true; right: true } rx: 1; ry: 1 }
-    BarBorderHoriz { anchors.top: true }
-    BarBorderHoriz { anchors.bottom: true }
-    BarBorderVert { anchors.left: true }
-    BarBorderVert { anchors.right: true }
+    ExpandBar { id: rightBar
+        edge: Edges.Right
+        overhang: Theme.barRound
+        overlayThickness: Theme.fontSize*2 + Theme.barPadding + Theme.barBorder
+        expanded: Right {}
+    }
+    SolidBar { id: leftBar
+        edge: Edges.Left
+        thickness: Theme.align(Theme.fontSize*2.5 + Theme.barPadding*2)
+        endPadding: Theme.snap(Theme.barBaseSze*1.5)
+        Left { anchors.fill: parent; color: Theme.colBg }
+    }
+    ExpandBar { id: bottomBar
+        edge: Edges.Bottom
+        insetStart: leftBar.exclusiveZone
+        insetEnd: rightBar.exclusiveZone
+        area.prioritiseHover: true
+        area.touchDelay: 3000
+        overlayThickness: Screen.desktopAvailableHeight / 2
+        keepOverlay: true
+        overlayHover: false  // its columns handle hovering themselves
+        expanded: Bottom {
+            area: bottomBar.area
+            insetStart: bottomBar.insetStart
+            insetEnd: bottomBar.insetEnd
+        }
+    }
+    ExpandBar { id: topBar
+        edge: Edges.Top
+        insetStart: leftBar.exclusiveZone
+        insetEnd: rightBar.exclusiveZone
+        area.allowhover: 0
+        expandedThickness: Theme.align(Theme.fontSize*1.5 + Theme.barPadding*2)
+        growPadding: Theme.snap(Theme.barPadding/2)
+        expanded: Top {
+            anchors.fill: parent
+            insetLeft: topBar.insetStart
+            insetRight: topBar.insetEnd
+            color: Theme.colBg
+        }
+    }
+    ScreenFrame {}
 }
