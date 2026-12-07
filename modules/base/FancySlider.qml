@@ -21,7 +21,7 @@ Slider {
     property bool handleHovered: false
     readonly property bool dragging: dragArea.pressed
     property bool recentlyChanged: false
-    property int changeShowTime: 1000
+    property int changeShowTime: 750
     readonly property bool showValue: handleHovered || dragging || recentlyChanged
 
     signal dragged(int nval)

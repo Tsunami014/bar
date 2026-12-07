@@ -1,10 +1,14 @@
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
+import Quickshell
 import "../.."
 import "../base/"
 
-Rectangle {
+Rectangle { id: root
+    property var src
+    readonly property Region region: Region { item: root }
+
     Layout.fillWidth: true
     Layout.alignment: Qt.AlignHCenter
     implicitHeight: Theme.barSliderLen + Theme.barPadding*2 + Theme.barBorder*2
@@ -26,6 +30,10 @@ Rectangle {
 
     FancySlider {
         id: fslider
+        ready: root.src?.ready ?? false
+        value: root.src?.value ?? 0
+        onDragged: v => root.src?.set(v)
+        text: showValue ? val : (root.src?.ico ?? "")
         col: parent.col
         fillcol: parent.fillcol
         handlecol: parent.handlecol
@@ -38,6 +46,13 @@ Rectangle {
         }
     }
     property alias slider: fslider
+    Timer {
+        interval: 300
+        repeat: true
+        running: !!root.src?.refresh && fslider.ready && !fslider.dragging
+        onTriggered: root.src.refresh()
+    }
+
     Corner {
         anchors {
             bottom: parent.top

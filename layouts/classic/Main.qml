@@ -2,10 +2,10 @@ import Quickshell
 import "bars"
 
 Scope {
-    BotBar { insetLeft: leftBar.exclusiveZone; insetRight: rightBar.exclusiveZone }
-    TopBar { insetLeft: leftBar.exclusiveZone; insetRight: rightBar.exclusiveZone }
     RightBar { id: rightBar }
     LeftBar { id: leftBar }
+    BotBar { insetLeft: leftBar.exclusiveZone; insetRight: rightBar.exclusiveZone }
+    TopBar { insetLeft: leftBar.exclusiveZone; insetRight: rightBar.exclusiveZone }
 
     // The frame
     CornerBar { anchors { top: true; left: true } }
