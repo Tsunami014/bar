@@ -31,7 +31,6 @@ Bubble { id: root
     LeftPopup { id: pop
         prioritiseHover: true
         touchdblstick: true
-        onExpandChanged: if (expand && root.src.refresh) root.src.refresh()
         InfoRender { col: root.col; items: root.info }
     }
     ClickArea {

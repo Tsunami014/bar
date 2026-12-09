@@ -29,11 +29,6 @@ Singleton { id: root
 
 // -- Internals --
     ... (Contains things other files should not touch)
-
-    // Other stuff
-    property string summary
-
-    function refresh() { ... } (Used in Chip)
 }
 ```
 

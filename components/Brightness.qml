@@ -21,6 +21,12 @@ Singleton { id: root
         value <= 95 ? "" :
         "")
 
+    property var info: [
+        { type: "double", left: "Brightness", right: root.fullval },
+        { type: "double", left: "Raw", right: raw + " / " + max },
+        { type: "double", left: "Device", right: device },
+    ]
+
     property int value: 100
     property string fullval: (ready ? value : "-") + "%"
     property bool ready: false

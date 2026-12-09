@@ -10,6 +10,14 @@ Singleton { id: root
         value <= 40 ? "" :
         ""
 
+    property var info: [
+        { type: "double", left: "Volume", right: root.fullval },
+        { type: "double", left: "Output", right: sink?.description ?? "None" },
+        { type: "sep" },
+        { type: "swtch", conts: "Muted", checked: root.muted,
+          pressed: () => { if (sink?.audio) sink.audio.muted = !sink.audio.muted } },
+    ]
+
     readonly property int value: Math.round((sink?.audio?.volume ?? 0) * 100)
     property string fullval: (ready ? value : "-") + "%"
     readonly property bool ready: sink?.audio != null
