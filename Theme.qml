@@ -114,10 +114,6 @@ Singleton { id: root
     readonly property color colTertiary: pal.tertiary
     readonly property var colBackground: pal.background
 
-    // Font
-    readonly property string fontFamily: "Ubuntu Nerd Font"
-    readonly property int fontSize: 16
-
     readonly property real dpr: Screen.devicePixelRatio
 
     property QtObject overrides: null
@@ -140,9 +136,15 @@ Singleton { id: root
     // Positions and sizes inside a window, whole device px
     function snap(v) { return Math.round(v * dpr) / dpr }
 
+
+    // Font
+    readonly property string fontFamily: pick("fontFamily", "Ubuntu Nerd Font")
+    readonly property string monoFontFamily: pick("monoFontFamily", "AdwaitaMono Nerd Font Mono")
+    readonly property int fontSize: pick("fontSize", 16)
+
     // Bar sizing
-    readonly property int barPadding: align(7)
-    readonly property int barBaseSze: align(12)
+    readonly property int barPadding: align(pick("barPadding", 7))
+    readonly property int barBaseSze: align(pick("barBaseSze", 12))
     readonly property int barSpacing: 8
     readonly property int barRound: align(pick("barRound", 24))
     readonly property real barSliderLen: snap(Screen.desktopAvailableHeight * (2/9))
@@ -152,6 +154,10 @@ Singleton { id: root
     readonly property int smallRadius: pick("smallRadius", 10)
     readonly property double borderWidth: pick("borderWidth", 2.5)
     readonly property int barBorder: align(pick("barBorder", 4))
+
+    // Bubbles
+    readonly property int bubblePad: pick("bubblePad", 4)
+    readonly property int bubbleShadow: pick("bubbleShadow", 4)
     readonly property int creamWidth: pick("creamWidth", 3)
 
     // Misc
@@ -159,6 +165,7 @@ Singleton { id: root
     readonly property double capsuleRound: Math.min(0.5, Math.max(0.01, pick("capsuleRound", 0.45))) // >0 and <=0.5
     readonly property real lighten: pal.lighten
 
+    // Bubble types
     enum BublTyps {
         BublPlain, // Colour inside
         BublFill, // Colour inside with cream inside border
@@ -169,4 +176,5 @@ Singleton { id: root
         BublFlat, // Just plain colour
         BublFlatDark // Inverse of above
     }
+    readonly property var chipBblTyp: pick("chipBblTyp", Theme.BublFill)
 }

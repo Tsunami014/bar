@@ -3,9 +3,8 @@ import QtQuick.Layouts
 import Quickshell
 import ".."
 import "../.."
-import "../base/"
 
-LeftPopup {
+EdgePopup {
     id: pop
     allowhover: 1
     externalPress: true

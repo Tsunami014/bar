@@ -15,7 +15,7 @@ Scope {
         edge: Edges.Left
         thickness: Theme.align(Theme.fontSize*2.5 + Theme.barPadding*2)
         endPadding: Theme.snap(Theme.barBaseSze*1.5)
-        Left { anchors.fill: parent; color: Theme.colBg }
+        Left { anchors.fill: parent }
     }
     After { windows: [rightBar, leftBar]; Scope {
         ExpandBar { id: bottomBar
@@ -44,7 +44,6 @@ Scope {
                 anchors.fill: parent
                 insetLeft: topBar.insetStart
                 insetRight: topBar.insetEnd
-                color: Theme.colBg
             }
         }
     }}

@@ -18,12 +18,11 @@ Rectangle { id: root
         (col.a + col2.a)/2
     ) : col
 
-    property int padding: 4
+    property real shadowAmnt: 1
+    property real padAmnt: 1
 
     readonly property real activeCreamWid: cream.active? Theme.creamWidth : 0
-    property real shadowDrop: 4
-
-    readonly property real fullBordr: padding + Theme.borderWidth + activeCreamWid
+    readonly property real fullBordr: Theme.bubblePad*padAmnt + Theme.borderWidth + activeCreamWid
 
     // CHNG
     property bool hang: type !== Theme.BublFlat && type !== Theme.BublFlatDark && type !== Theme.BublFlat
@@ -110,7 +109,7 @@ Rectangle { id: root
         z: -1
         active: hang
         sourceComponent: Rectangle {
-            y: root.shadowDrop
+            y: Theme.bubbleShadow
             width: root.width
             height: root.height
             radius: root.radius*0.9

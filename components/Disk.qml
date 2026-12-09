@@ -16,7 +16,7 @@ Singleton { id: root
     ]
 
     property int value: 0
-    property string fullval: `${ready ? value : "-"}% (${free})`
+    property string fullval: `${free} (${ready ? value : "-"}%)`
     property bool ready: false
 
 

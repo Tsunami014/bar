@@ -1,9 +1,10 @@
 import QtQuick
 import QtQuick.Layouts
+import qs
 import "../.."
-import "../../components/"
-import "../../modules/"
-import "../../modules/top/"
+import "../../components"
+import "../../modules"
+import "../../modules/top"
 
 TopZones {
     leftZone: [
@@ -14,7 +15,7 @@ TopZones {
             cmd: Cmds.killIdleStart; stopcmd: Cmds.killIdleStop }
     ]
     centreZone: Txt {
-        property string title: niri.focusedWindow?.title ?? ""
+        property string title: Niri.focusedWindow?.title ?? ""
         property int mxlen: 55
         text: title.length > mxlen ? title.substring(0, mxlen) + "…" : title
         font.bold: false

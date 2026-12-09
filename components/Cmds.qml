@@ -2,6 +2,8 @@ pragma Singleton
 import Quickshell
 
 Singleton { id: root
+    readonly property var exe: ["sh", "-c", "$EXECUTE"]
+
     readonly property var killIdleStart: ["sh", "-c", "kill -STOP $(pidof swayidle)"]
     readonly property var killIdleStop: ["sh", "-c", "kill -CONT $(pidof swayidle)"]
     readonly property var noAutoRot: ["sh", "-c", `touch /tmp/"NOAUTOROTATE-$USER" && trap "rm \\"/tmp/NOAUTOROTATE-$USER\\"" EXIT && sleep infinity`]

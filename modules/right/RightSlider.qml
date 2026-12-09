@@ -3,7 +3,7 @@ import QtQuick.Controls
 import QtQuick.Layouts
 import Quickshell
 import "../.."
-import "../base/"
+import "../base"
 
 Rectangle { id: root
     property var src
@@ -30,13 +30,14 @@ Rectangle { id: root
 
     FancySlider {
         id: fslider
+        anchors.fill: parent
         ready: root.src?.ready ?? false
         value: root.src?.value ?? 0
         onDragged: v => root.src?.set(v)
         text: showValue ? val : (root.src?.ico ?? "")
         col: parent.col
-        fillcol: parent.fillcol
-        handlecol: parent.handlecol
+        fillcol: parent.col
+        handlecol: parent.col
         orientation: Qt.Vertical
         anchors {
             fill: parent

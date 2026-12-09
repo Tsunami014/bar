@@ -6,8 +6,8 @@ import "../.."
 Slider {
     id: slider
     property color col: "#FFF"
-    property color fillcol: "#FFF"
-    property color handlecol: "#FFF"
+    property color fillcol: col
+    property color handlecol: col
 
     property bool ready: false
     property Process change: null
@@ -16,7 +16,8 @@ Slider {
     property int _rawval: Math.round(slider.value)
     property int val: Math.max(0, Math.min(100, _rawval))
 
-    property int radius: width * Theme.capsuleRound
+    readonly property bool horiz: orientation === Qt.Horizontal
+    property int radius: (horiz ? height : width) * Theme.capsuleRound
 
     property bool handleHovered: false
     readonly property bool dragging: dragArea.pressed
@@ -46,47 +47,55 @@ Slider {
     from: 0
     to: 100
 
-    anchors.fill: parent
     background: Bubble {
         id: bg
         type: Theme.BublDarkBordr
         col: slider.col
-        padding: 0
-        shadowDrop: 2
+        padAmnt: 0
+        shadowAmnt: 0.5
         radius: slider.radius
 
         Rectangle {
-            width: bg.width
             // Fill reaches the handle's centre, so it lines up across the whole travel
-            height: slider.handle.height / 2 + (bg.height - slider.handle.height) * slider.position
-            anchors.bottom: parent.bottom
+            width: slider.horiz
+                ? slider.handle.width / 2 + (bg.width - slider.handle.width) * slider.position
+                : bg.width
+            height: slider.horiz
+                ? bg.height
+                : slider.handle.height / 2 + (bg.height - slider.handle.height) * slider.position
+            // fills from the left (horizontal) or from the bottom (vertical)
+            anchors.left: slider.horiz ? parent.left : undefined
+            anchors.bottom: slider.horiz ? undefined : parent.bottom
             color: Theme.colTransparent
             clip: true
             // Filled portion
             Bubble {
                 width: bg.width
                 height: bg.height
-                anchors.bottom: parent.bottom
+                anchors.left: slider.horiz ? parent.left : undefined
+                anchors.bottom: slider.horiz ? undefined : parent.bottom
                 type: Theme.BublFill
                 col: slider.fillcol
-                padding: 0
-                shadowDrop: 0
+                padAmnt: 0
+                shadowAmnt: 0
                 radius: bg.radius
             }
         }
     }
 
     handle: Bubble { id: hnd
-        width: parent.width
+        width: slider.horiz ? parent.height : parent.width
         radius: slider.radius
         height: width
-        anchors.bottom: parent.bottom
-        // Handle travels the full track: bottom edge at 0, top edge at 100
-        anchors.bottomMargin: (parent.height - height) * slider.position
+        // Handle travels the full track: start edge at 0, end edge at 100
+        anchors.left: slider.horiz ? parent.left : undefined
+        anchors.bottom: slider.horiz ? undefined : parent.bottom
+        anchors.leftMargin: slider.horiz ? (parent.width - width) * slider.position : 0
+        anchors.bottomMargin: slider.horiz ? 0 : (parent.height - height) * slider.position
         type: Theme.BublFill
         col: slider.handlecol
-        padding: 0
-        shadowDrop: 2
+        padAmnt: 0
+        shadowAmnt: 0.5
         HoverHandler {
             blocking: false
             acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad | PointerDevice.Stylus
@@ -109,12 +118,15 @@ Slider {
         preventStealing: true
         property real grabOffset: 0
 
-        // handle centre sits hh/2 .. height-hh/2
-        readonly property real hh: slider.handle.height
-        readonly property real travel: Math.max(1, slider.height - hh)
+        // handle centre sits hh/2 .. length-hh/2
+        readonly property real hh: slider.horiz ? slider.handle.width : slider.handle.height
+        readonly property real length: slider.horiz ? slider.width : slider.height
+        readonly property real travel: Math.max(1, length - hh)
 
-        function apply(y) {
-            const pos = Math.max(0, Math.min(1, (slider.height - y - grabOffset - hh / 2) / travel))
+        function along(mouse) { return slider.horiz ? mouse.x : slider.height - mouse.y }
+
+        function apply(c) {
+            const pos = Math.max(0, Math.min(1, (c - grabOffset - hh / 2) / travel))
             const nval = slider.from + pos * (slider.to - slider.from)
             if (overrideOnDrag) slider.value = nval
             slider.dragged(nval)
@@ -122,10 +134,14 @@ Slider {
         }
         onPressed: mouse => {
             const h = slider.handle
-            const onHandle = mouse.y >= h.y && mouse.y <= h.y + h.height
-            grabOffset = onHandle ? (slider.height - mouse.y) - (hh / 2 + slider.position * travel) : 0
-            if (!onHandle) apply(mouse.y)
+            const c = along(mouse)
+            const start = slider.horiz ? h.x : h.y
+            const onHandle = slider.horiz
+                ? mouse.x >= start && mouse.x <= start + h.width
+                : mouse.y >= start && mouse.y <= start + h.height
+            grabOffset = onHandle ? c - (hh / 2 + slider.position * travel) : 0
+            if (!onHandle) apply(c)
         }
-        onPositionChanged: mouse => { if (pressed) apply(mouse.y) }
+        onPositionChanged: mouse => { if (pressed) apply(along(mouse)) }
     }
 }

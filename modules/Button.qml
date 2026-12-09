@@ -7,6 +7,8 @@ Bubble { id: root
     property double txtSize: 1
     property bool bold: false
 
+    padAmnt: 0.5
+
     item: Text {
         anchors.centerIn: parent
         text: root.text

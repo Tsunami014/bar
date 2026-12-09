@@ -3,6 +3,7 @@ import QtQuick.Layouts
 import "../.."
 
 Rectangle {
+    color: Theme.colTransparent
     property real insetLeft: 0
     property real insetRight: 0
 

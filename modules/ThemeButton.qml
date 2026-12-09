@@ -7,6 +7,11 @@ import "base"
 
 Bubble { id: root
     col: Theme.colPalette
+    type: Theme.chipBblTyp
+
+    property double txtSize: 0.6
+    property double popTxtSize: 0.8
+    readonly property int popFontSize: Math.round(Theme.fontSize * popTxtSize)
 
     item: Text {
         anchors.centerIn: parent
@@ -15,31 +20,61 @@ Bubble { id: root
         text: Theme.paletteName
         color: root.fg
         font.family: Theme.fontFamily
-        font.pixelSize: Math.round(Theme.fontSize * 0.6)
+        font.pixelSize: Math.round(Theme.fontSize * root.txtSize)
         font.bold: true
     }
 
-    readonly property int optionHeight: Math.round(Theme.fontSize * 1.3)
+    readonly property int optionHeight: Math.round(Theme.fontSize * 1.8 * popTxtSize)
     readonly property int popPad: 5
     readonly property int popHeight: hits.height + popPad * 2
 
+    property int edge: Edges.Left
+    readonly property bool vertical: edge === Edges.Left || edge === Edges.Right  // the bar runs up/down
+
     property int hoverIndex: -1
     property real popTop: 0
+    property real popLeft: 0
+    property real popWidth: 0
+
+    TextMetrics { id: metrics
+        font.family: Theme.fontFamily
+        font.pixelSize: root.popFontSize
+        font.bold: true
+    }
 
     function updatePopTop() {
-        var wy = root.mapToItem(null, 0, 0).y
-        var top = root.height / 2 - popHeight / 2
-        if (root.Window.height > 0) {
-            top = Math.min(top, root.Window.height - wy - popHeight)
-            top = Math.max(top, -wy)
+        var wp = root.mapToItem(null, 0, 0)
+        if (vertical) {
+            var top = root.height / 2 - popHeight / 2
+            if (root.Window.height > 0) {
+                top = Math.min(top, root.Window.height - wp.y - popHeight)
+                top = Math.max(top, -wp.y)
+            }
+            popTop = top
+            popLeft = edge === Edges.Left ? root.width : 0  // on the right the window grows leftwards from here
+        } else {
+            var widest = 0
+            for (var i = 0; i < Theme.palettes.length; i++) {
+                metrics.text = Theme.palettes[i].name
+                widest = Math.max(widest, metrics.advanceWidth)
+            }
+            popWidth = Math.ceil(widest) + 16 + popPad * 2  // 16 is the padding in each option
+            var left = root.width / 2 - popWidth / 2
+            if (root.Window.width > 0) {
+                left = Math.min(left, root.Window.width - wp.x - popWidth)
+                left = Math.max(left, -wp.x)
+            }
+            popLeft = left
+            popTop = edge === Edges.Top ? root.height : -popHeight
         }
-        popTop = top
     }
 
     // Invisible column (as mouse tracking only works on the window first clicked on, not the popup)
     Column {
         id: hits
-        x: root.width + root.popPad
+        x: root.edge === Edges.Left ? root.width + root.popPad
+         : root.edge === Edges.Right ? -root.popPad - 2  // 2 is the width of each item
+         : root.popLeft + root.popPad
         y: root.popTop + root.popPad
         opacity: 0
         Repeater {
@@ -55,7 +90,8 @@ Bubble { id: root
 
     function indexAt(mx, my) {
         var p = ma.mapToItem(hits, mx, my)
-        if (p.x < 0) return -1   // still over the bubble
+        if (root.edge === Edges.Left && p.x < 0) return -1
+        if (root.edge === Edges.Right && p.x > hits.width) return -1
         var it = hits.childAt(1, p.y)
         return it ? it.optIndex : -1
     }
@@ -97,11 +133,13 @@ Bubble { id: root
             anchor {
                 item: root
                 edges: Edges.Top | Edges.Left
-                gravity: Edges.Bottom | Edges.Right
+                gravity: root.edge === Edges.Right ? Edges.Bottom | Edges.Left   // right bar: ends at the point's x, grows left
+                       : root.edge === Edges.Bottom ? Edges.Top | Edges.Right    // bottom bar: ends at the point's y, grows up
+                       : Edges.Bottom | Edges.Right
                 adjustment: PopupAdjustment.None
                 rect {
-                    x: root.width
-                    y: root.popTop
+                    x: root.edge === Edges.Left ? root.width : root.edge === Edges.Right ? 0 : root.popLeft
+                    y: root.vertical ? root.popTop : root.edge === Edges.Top ? root.height : 0
                     width: 1
                     height: 1
                 }
@@ -150,7 +188,7 @@ Bubble { id: root
                                 // color: opt.optCol
                                 color: opt.hovered? Theme.colBg : opt.optCol
                                 font.family: Theme.fontFamily
-                                font.pixelSize: Math.round(Theme.fontSize * 0.6)
+                                font.pixelSize: root.popFontSize
                                 font.bold: true
                             }
                         }

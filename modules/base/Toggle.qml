@@ -18,8 +18,8 @@ Item {
         anchors.fill: parent
 
         type: root.type
-        padding: 0
-        shadowDrop: 2
+        padAmnt: 0
+        shadowAmnt: 0.5
         radius: height * Theme.capsuleRound
 
         col: root.checked ? root.accent : Theme.colMuted2
@@ -28,7 +28,7 @@ Item {
             readonly property real inset: track.fullBordr + root.gap
 
             type: Theme.BublFlat
-            padding: 0
+            padAmnt: 0
             col: track.fg
 
             height: track.height - inset * 2

@@ -1,44 +1,24 @@
 import QtQuick
 import QtQuick.Layouts
+import Quickshell
+import qs
 import "../.."
-import "../../components/"
-import "../../modules/"
-import "../../modules/top/"
+import "../../components"
+import "../../modules"
+import "../../modules/base"
+import "../../modules/top"
 
-TopZones {
-    leftZone: [
-        Lock { Layout.fillHeight: true; type: Theme.BublDark
-            text: run ? "" : ""; runcol: Theme.colPurple },
-        TogglCmdBtn { Layout.fillHeight: true; type: Theme.BublDark
-            text: run ? "󰛐" : ""; txtSize: 1.5; runcol: Theme.colOrange
-            cmd: Cmds.killIdleStart; stopcmd: Cmds.killIdleStop }
-    ]
-    centreZone: Txt {
-        property string title: niri.focusedWindow?.title ?? ""
-        property int mxlen: 55
+TopZones { id: root
+    property MOBase area
+    leftZone: Text {
+        property color col: Theme.colFg
+        color: col
+        property string title: Niri.focusedWindow?.title ?? ""
+        property int mxlen: 50
         text: title.length > mxlen ? title.substring(0, mxlen) + "…" : title
-        font.bold: false
+        font.pixelSize: Theme.fontSize*1.2
+        font.family: Theme.monoFontFamily
     }
-    rightZone: [
-        CmdBtn { Layout.fillHeight: true
-            type: Theme.BublDark
-            text: run ? "󰆡" : "󰢆"
-            runcol: Theme.colYellow
-            cmd: Cmds.noAutoRot
-        },
-        CmdBtn { Layout.fillHeight: true
-            type: Theme.BublDark
-            text: "󰌌"
-            runcol: Theme.colBlue
-            cmd: Cmds.popupKbd
-        },
-        CmdBtn { Layout.fillHeight: true
-            type: Theme.BublDark
-            text: "󰓾"
-            runcol: Theme.colGreen
-            cmd: Cmds.touchDebug
-        }
-    ]
-    leftFill:  TopFill { text: ""; cmd: Cmds.left }
-    rightFill: TopFill { text: ""; cmd: Cmds.right }
+    centreZone: Tray { edge: Edges.Top; barArea: root.area }
+    rightZone: Workspaces { edge: Edges.Top }
 }

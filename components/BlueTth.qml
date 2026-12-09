@@ -28,7 +28,7 @@ Singleton { id: root
         { type: 'button', conts: "Settings", pressed: open },
     ]
 
-    property string fullval: connCount + " devices"
+    property string fullval: "x"+connCount
 
 
 // -- Public --

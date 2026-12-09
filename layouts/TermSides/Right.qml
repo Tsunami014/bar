@@ -1,17 +1,31 @@
+import QtQuick
+import QtQuick.Layouts
 import "../.."
 import "../../components"
 import "../../modules"
-import "../../modules/right"
+import "../../modules/base"
+import "../../modules/left"
 
-Stack {
-    RightSlider { src: Brightness
-        slider.col: Theme.colYellow
-        slider.fillcol: Theme.colRed
-        slider.handlecol: Theme.colOrange
+ColumnLayout { id: root
+    property MOBase area
+    anchors {
+        left: parent.left; right: parent.right
+        top: top.bottom; bottom: bottom.top
+        topMargin: Theme.barSpacing
+        bottomMargin: Theme.barSpacing
     }
-    RightSlider { src: Volume
-        slider.col: Theme.colIndigo
-        slider.fillcol: Theme.colBlue
-        slider.handlecol: Theme.colBlue
+    spacing: Theme.barSpacing
+
+    SrcSlider { src: Brightness
+        col: Theme.colOrange
+        MouseOverlay { area: root.area }
+    }
+    SrcSlider { src: Clock
+        col: Theme.colGreen
+        MouseOverlay { area: root.area }
+    }
+    SrcSlider { src: Volume
+        col: Theme.colIndigo
+        MouseOverlay { area: root.area }
     }
 }
