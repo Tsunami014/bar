@@ -63,7 +63,7 @@ Bubble { id: wrect
                 MouseArea {
                     anchors.fill: parent
                     cursorShape: Qt.PointingHandCursor
-                    onClicked: Niri.focusWorkspaceById(model.id)
+                    onPressed: Niri.focusWorkspaceById(model.id)
                 }
             }
         }

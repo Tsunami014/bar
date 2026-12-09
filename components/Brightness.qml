@@ -23,7 +23,6 @@ Singleton { id: root
 
     property var info: [
         { type: "double", left: "Brightness", right: root.fullval },
-        { type: "double", left: "Device", right: device },
     ]
 
     property int value: 100

@@ -36,8 +36,6 @@ Rectangle { id: root
         onDragged: v => root.src?.set(v)
         text: showValue ? val : (root.src?.ico ?? "")
         col: parent.col
-        fillcol: parent.col
-        handlecol: parent.col
         orientation: Qt.Vertical
         anchors {
             fill: parent

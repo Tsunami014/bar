@@ -50,12 +50,10 @@ Slider {
     background: Bubble {
         id: bg
         type: Theme.BublDarkBordr
-        col: slider.col
-        padAmnt: 0
-        shadowAmnt: 0.5
+        col: slider.fillcol
         radius: slider.radius
 
-        Rectangle {
+        Item {
             // Fill reaches the handle's centre, so it lines up across the whole travel
             width: slider.horiz
                 ? slider.handle.width / 2 + (bg.width - slider.handle.width) * slider.position
@@ -63,21 +61,20 @@ Slider {
             height: slider.horiz
                 ? bg.height
                 : slider.handle.height / 2 + (bg.height - slider.handle.height) * slider.position
-            // fills from the left (horizontal) or from the bottom (vertical)
             anchors.left: slider.horiz ? parent.left : undefined
-            anchors.bottom: slider.horiz ? undefined : parent.bottom
-            color: Theme.colTransparent
+            anchors.top: slider.horiz ? undefined : parent.top
+            property int displacement: parent.height - height + Theme.bubbleShadow
+            anchors.topMargin: displacement
             clip: true
             // Filled portion
             Bubble {
                 width: bg.width
                 height: bg.height
                 anchors.left: slider.horiz ? parent.left : undefined
-                anchors.bottom: slider.horiz ? undefined : parent.bottom
+                anchors.top: slider.horiz ? undefined : parent.top
+                anchors.topMargin: -parent.displacement
                 type: Theme.BublFill
                 col: slider.fillcol
-                padAmnt: 0
-                shadowAmnt: 0
                 radius: bg.radius
             }
         }

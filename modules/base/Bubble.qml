@@ -26,6 +26,7 @@ Rectangle { id: root
 
     // CHNG
     property bool hang: type !== Theme.BublFlat && type !== Theme.BublFlatDark && type !== Theme.BublFlat
+        && shadowAmnt != 0
 
     implicitWidth: content.childrenRect.width + fullBordr*2
     implicitHeight: content.childrenRect.height + fullBordr*2
@@ -109,7 +110,7 @@ Rectangle { id: root
         z: -1
         active: hang
         sourceComponent: Rectangle {
-            y: Theme.bubbleShadow
+            y: Theme.bubbleShadow*shadowAmnt
             width: root.width
             height: root.height
             radius: root.radius*0.9

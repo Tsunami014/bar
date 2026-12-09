@@ -4,7 +4,6 @@ import "../.."
 import "../../components"
 import "../../modules"
 import "../../modules/base"
-import "../../modules/left"
 
 ColumnLayout { id: root
     property MOBase area
@@ -17,15 +16,18 @@ ColumnLayout { id: root
     spacing: Theme.barSpacing
 
     SrcSlider { src: Brightness
-        col: Theme.colOrange
+        col: Theme.colRed
+        handlecol: Theme.colOrange
         MouseOverlay { area: root.area }
     }
     SrcSlider { src: Clock
         col: Theme.colGreen
+        handlecol: Theme.colYellow
         MouseOverlay { area: root.area }
     }
     SrcSlider { src: Volume
         col: Theme.colIndigo
+        handlecol: Theme.colBlue
         MouseOverlay { area: root.area }
     }
 }
