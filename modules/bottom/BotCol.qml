@@ -15,7 +15,7 @@ Item {
     readonly property real padL: first ? pad + Theme.barBorder : mid
     readonly property real padR: last ? pad + Theme.barBorder : mid
     readonly property real padT: Theme.barBorder + pad
-    readonly property real padB: Theme.barBorder + pad
+    readonly property real padB: Theme.barBorder + 1
     readonly property real ownH: Theme.snap(slot.height + padT + padB)
     default property alias content: slot.data
 
@@ -33,7 +33,7 @@ Item {
         height: childrenRect.height
     }
 
-    MouseOverlay { area: col.area; clickable: true; z: 100 }
+    MouseOverlay { area: col.area; clickable: true; z: -1 }
 
     Corner {
         visible: col.first

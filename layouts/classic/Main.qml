@@ -1,7 +1,6 @@
 import QtQuick
 import Quickshell
 import "../../modules/bar"
-import "bars"
 import "sides"
 import "../.."
 

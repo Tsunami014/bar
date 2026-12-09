@@ -3,6 +3,7 @@ import QtQuick.Layouts
 import "../../.."
 import "../../../components"
 import "../../../modules"
+import "../../../modules/base"
 import "../../../modules/left"
 
 Rectangle {
@@ -25,17 +26,9 @@ Rectangle {
         }
         Chip { src: Clock; col: Theme.colOrange
             text: Clock.format("hh\nmm")
-            info: Clock.format("h:mm:ss AP\nddd d MMM yyyy\ndd/MM/yy\nt")
         }
         Chip { src: Wifi; col: Theme.colPurple }
-        Chip { src: BlueTth; col: Theme.colIndigo
-            pop: ColCols {
-                TitleSwitch { title: "Bluetooth"; checked: BlueTth.enabled; onPressed: BlueTth.toggle() }
-                TitleSwitch { title: "Scan"; checked: BlueTth.scanning; onPressed: BlueTth.toggleScan() }
-                BlueTthDevices {}
-                Button { Layout.fillWidth: true; text: "Settings"; txtSize: 0.8; onPressed: BlueTth.open() }
-            }
-        }
+        Chip { src: BlueTth; col: Theme.colIndigo }
     }
     ColumnLayout {
         id: middle

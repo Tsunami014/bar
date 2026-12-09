@@ -1,0 +1,78 @@
+import Quickshell
+import QtQuick
+import QtQuick.Layouts
+import ".."
+
+ColumnLayout { id: root
+    property var items
+    property color col: Theme.colFg
+    spacing: 0
+
+    readonly property QtObject types: QtObject {
+        property Component hr: Rectangle {
+            readonly property real vMargin: Theme.barSpacing
+            readonly property real hMargin: Theme.barSpacing
+            height: 3
+            radius: height / 2
+            color: root.col
+        }
+        property Component sep: Item {
+            readonly property real vMargin: Theme.barSpacing/2
+        }
+        property Component text: Txt {
+            col: root.col
+            text: entry.conts ?? ""
+            font.bold: entry.bold ?? false
+            horizontalAlignment: entry.centre ? Text.AlignHCenter : Text.AlignLeft
+        }
+        property Component double: RowLayout { id: dbl; readonly property var entry: parent.modelData
+            spacing:Theme.barSpacing
+
+            Txt {
+                text: dbl.entry.left ?? ""
+                col: root.col
+                font.bold: dbl.entry.leftbold ?? false
+            }
+            Item { Layout.fillWidth: true }
+            Txt {
+                text: dbl.entry.right ?? ""
+                col: root.col
+                font.bold: dbl.entry.rightbold ?? true
+            }
+        }
+        property Component swtch: TitleSwitch { readonly property var entry: parent.modelData
+            readonly property real vMargin: 2
+            col: root.col
+            title: entry.conts ?? ""
+            checked: entry.checked ?? false
+            centre: entry.centre ?? true
+            onPressed: { if (entry.pressed) entry.pressed() }
+        }
+        property Component button: Button { readonly property var entry: parent.modelData
+            readonly property real vMargin: 2
+            col: root.col
+            type: entry.lit ? Theme.BublFill : Theme.BublDarkBordr
+            text: entry.conts ?? ""
+            onPressed: { if (entry.pressed) entry.pressed() }
+        }
+        property Component custom: BoundComponent {
+            property color col: root.col
+            source: parent.modelData.file
+        }
+    }
+
+    Repeater {
+        model: root.items
+        delegate: Loader {
+            required property var modelData
+            property var entry: modelData
+            sourceComponent: root.types[modelData.type]
+            Layout.fillWidth: true
+
+            Layout.topMargin: item?.vMargin ?? 0
+            Layout.bottomMargin: item?.vMargin ?? 0
+            Layout.leftMargin: item?.hMargin ?? 0
+            Layout.rightMargin: item?.hMargin ?? 0
+        }
+    }
+}

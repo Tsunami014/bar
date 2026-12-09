@@ -5,30 +5,7 @@ import Quickshell.Io
 import "../.."
 
 Singleton { id: root
-    property int value: 100
-    property bool ready: false
-
-    Process {
-        id: reader
-        command: ["sh", "-c", "brightnessctl info | grep -o -P '[0-9]+(?=%)' -m 1"]
-        stdout: SplitParser {
-            onRead: data => {
-                if (!data) return
-                const v = parseInt(data.trim())
-                root.value = isNaN(v) ? 100 : v
-                root.ready = true
-            }
-        }
-    }
-    function refresh() { reader.running = true }
-
-    Process { id: writer }
-    function set(pct) {
-        root.value = Math.round(pct)
-        writer.command = ["brightnessctl", "set", root.value + "%"]
-        writer.running = true
-    }
-
+// -- API --
     property string ico: (
         value <= 5 ? "" :
         value <= 10 ? "" :
@@ -44,5 +21,34 @@ Singleton { id: root
         value <= 95 ? "" :
         "")
 
+    property int value: 100
+    property string fullval: (ready ? value : "-") + "%"
+    property bool ready: false
+
+    Process { id: writer }
+    function set(pct) {
+        root.value = Math.round(pct)
+        writer.command = ["brightnessctl", "set", root.value + "%"]
+        writer.running = true
+    }
+
+
+// -- Public --
+    function refresh() { reader.running = true }
+
+
+// -- Internals --
+    Process {
+        id: reader
+        command: ["sh", "-c", "brightnessctl info | grep -o -P '[0-9]+(?=%)' -m 1"]
+        stdout: SplitParser {
+            onRead: data => {
+                if (!data) return
+                const v = parseInt(data.trim())
+                root.value = isNaN(v) ? 100 : v
+                root.ready = true
+            }
+        }
+    }
     Component.onCompleted: refresh()
 }

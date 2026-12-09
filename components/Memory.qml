@@ -4,65 +4,81 @@ import Quickshell.Io
 import QtQuick
 
 Singleton { id: root
+// -- API --
     property string ico: ""
 
-    readonly property string summary: usage + "%"
-    readonly property string title: "Top processes"
-    readonly property var rows: topProcs
-    readonly property var footer: [{ label: "Used / Total",
-        value: usedGb.toFixed(1) + " / " + totalGb.toFixed(1) + " GiB" }]
+    property var info: [
+        { type: 'text', conts: "Top processes", centre: true },
+        { type: 'sep' },
+        ...topProcs,
+        { type: 'hr' },
+        { type: 'double', left: "Used",  right: usedGb.toFixed(1) + " GiB" },
+        { type: 'double', left: "Total", right: totalGb.toFixed(1) + " GiB" },
+    ]
 
-    property int usage: 0
+    property int value: 0
+    property string fullval: (ready ? value : "-") + "%"
+    property bool ready: false
+
+// -- Internals --
     property real usedGb: 0
     property real totalGb: 0
     property var topProcs: []
-    property var tmpProcs: []
+    property var tmp: []
+    property int maxProcs: 5
 
     function fmtKib(k) {
         return k >= 1048576 ? (k / 1048576).toFixed(1) + " GiB"
                             : Math.round(k / 1024) + " MiB"
     }
 
-    Process {
-        id: memProc
-        // Summed by process name, so a browser's many processes count as one
-        command: ["sh", "-c", `
-            free | grep Mem
-            [ "$1" = full ] || exit 0
-            ps -eo rss=,comm= | awk '{ r = $1; $1 = ""; sub(/^ /, ""); a[$0] += r } END { for (k in a) print a[k], k }' | sort -rn | head -5
-        `, "sh", root.full ? "full" : ""]
+    FileView {
+        id: meminfo
+        path: "/proc/meminfo"
+        onLoaded: {
+            const t = text()
+            const total = parseInt(t.match(/MemTotal:\s+(\d+)/)[1])
+            const avail = parseInt(t.match(/MemAvailable:\s+(\d+)/)[1])
+            const used = total - avail
+            root.value = Math.round(100 * used / total)
+            root.totalGb = total / 1048576
+            root.usedGb = used / 1048576
+            root.ready = true
+        }
+    }
 
+    Process {
+        id: scan
+        command: ["nice", "-n", "19", "sh", "-c",
+            `awk '/^Name:/ { n = substr($0, 7) }
+                  /^VmRSS:/ { a[n] += $2 }
+                  END { for (k in a) print a[k], k; print "@END" }' /proc/[0-9]*/status 2>/dev/null`]
         stdout: SplitParser {
             onRead: data => {
-                if (!data) return
-                data = data.trim()
-
-                if (data.startsWith("Mem")) {
-                    let parts = data.split(/\s+/)
-                    let total = parseInt(parts[1]) || 1
-                    let used = parseInt(parts[2]) || 0
-                    root.usage = Math.round(100 * used / total)
-                    root.totalGb = total / 1048576   // free reports KiB
-                    root.usedGb = used / 1048576
-                    root.tmpProcs = []
-                } else {
-                    const i = data.indexOf(" ")
-                    const t = root.tmpProcs.concat([{
-                        label: data.slice(i + 1),
-                        value: root.fmtKib(parseInt(data.slice(0, i)))
-                    }])
-                    root.tmpProcs = t
-                    root.topProcs = t
+                if (data === "@END") {
+                    if (root.tmp.length > 0) {
+                        root.topProcs = root.tmp
+                            .sort((a, b) => b.kib - a.kib)
+                            .slice(0, root.maxProcs)
+                            .map(x => ({ type: 'double', left: x.label, right: root.fmtKib(x.kib) }))
+                    }
+                    root.tmp = []
+                    return
                 }
+                const i = data.indexOf(" ")
+                root.tmp.push({ kib: parseInt(data.slice(0, i)), label: data.slice(i + 1) })
             }
         }
-        Component.onCompleted: running = true
     }
 
     Timer {
         interval: 2000
-        running: true
-        repeat: true
-        onTriggered: memProc.running = true
+        running: true; repeat: true; triggeredOnStart: true
+        onTriggered: meminfo.reload()
+    }
+    Timer {
+        interval: 10000
+        running: true; repeat: true; triggeredOnStart: true
+        onTriggered: scan.running = true
     }
 }

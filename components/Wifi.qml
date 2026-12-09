@@ -5,22 +5,49 @@ import Quickshell.Networking
 import QtQuick
 
 Singleton { id: root
+// -- API --
+    property string ico: linked ? (
+        value <= 20 ? "󰤯" :
+        value <= 40 ? "󰤟" :
+        value <= 60 ? "󰤢" :
+        value <= 80 ? "󰤥" :
+        "󰤨"
+    ) : "󰤮"
+
+    Process { id: opencmd; command: ["sh", "-c", "$TermSpawn nmtui"] }
+    function open() { opencmd.running = true }
+
+    property var info: [
+        { type: 'swtch',
+            conts: enabled ? (
+                linked ? name + "\n" + value + "% value" : "No wifi connected"
+            ): "Wifi disabled",
+            checked: enabled, pressed: toggle,
+        },
+        ...extraInfo,
+        { type: 'sep' },
+        { type: 'button',
+            conts: scanning ? "Scanning..." : "Rescan Wifi",
+            pressed: rescan, lit: scanning,
+        },
+        { type: 'button', conts: "Settings", pressed: open },
+    ]
+
+    readonly property int value: linked ? Math.round(active.signalStrength * 100) : 0
+    property string fullval: (ready ? value : "-") + "%"
+    property bool ready: linked && active
+
+
+// -- Public --
     readonly property bool enabled: Networking.wifiEnabled
     function toggle() {
         Networking.wifiEnabled = !Networking.wifiEnabled
     }
-    // Live state
-    readonly property var device:
-        Networking.devices.values.find(d => d.type === DeviceType.Wifi) ?? null
-    readonly property var active:
-        device ? (device.networks.values.find(n => n.connected) ?? null) : null
 
     readonly property bool linked: Networking.wifiEnabled && active !== null
-    readonly property int strength: linked ? Math.round(active.signalStrength * 100) : 0
-    readonly property string name: linked ? active.name : "-"
+    readonly property string name: linked ? active.name : ""
 
-    // Extra details
-    property string wifiText: ""
+    property var extraInfo: []
     readonly property bool scanning: wifiRescan.running
 
     function refresh() {
@@ -31,8 +58,15 @@ Singleton { id: root
         if (!wifiRescan.running && Networking.wifiEnabled) wifiRescan.running = true
     }
 
+
+// -- Internals
+    readonly property var device:
+        Networking.devices.values.find(d => d.type === DeviceType.Wifi) ?? null
+    readonly property var active:
+        device ? (device.networks.values.find(n => n.connected) ?? null) : null
+
     function applyScan(text) {
-        let info = ""
+        let info = []
         for (let line of text.trim().split("\n")) {
             // nmcli escapes literal colons as \:
             line = line.replace(/\\:/g, "§COLON§")
@@ -40,36 +74,28 @@ Singleton { id: root
                 f.replace(/§COLON§/g, ":")
             )
             if (fields[0] == "*") {
-                info = fields[1] + "  Ch " + fields[4] + "\nMax rate: " + fields[5] + "\nSecurity: " + fields[8]
+                info = [
+                    { type: 'double',
+                        left: fields[1], right: "Ch " + fields[4],
+                        rightbold: false,
+                    }, { type: 'hr',
+                    }, { type: 'double',
+                        left: "Max rate", right: fields[5],
+                    }, { type: 'double',
+                        left: "Security", right: fields[8],
+                    }
+                ]
                 break
             }
         }
-        wifiText = info
+        extraInfo = info
     }
 
     // Connection status changed
     onActiveChanged: {
-        wifiText = ""
+        extraInfo = []
         if (active) refresh()
     }
-
-    property string ico: linked ? (
-        strength <= 20 ? "󰤯" :
-        strength <= 40 ? "󰤟" :
-        strength <= 60 ? "󰤢" :
-        strength <= 80 ? "󰤥" :
-        "󰤨"
-    ) : "󰤮"
-
-    readonly property string info: wifiText
-    readonly property var switches: [{
-        title: enabled ? name + (linked ? "\n" + strength + "% strength" : "") : "-",
-        on: enabled, run: toggle
-    }]
-    readonly property var actions: [
-        { text: scanning ? "Scanning..." : "Rescan Wifi", run: rescan, lit: scanning },
-        { text: "Wifi Settings", run: open }
-    ]
 
     // Cached list
     Process {
@@ -93,15 +119,8 @@ Singleton { id: root
     Connections {
         target: Networking
         function onWifiEnabledChanged() {
-            root.wifiText = ""
+            root.extraInfo = []
             if (Networking.wifiEnabled) root.refresh()
         }
     }
-
-
-    Process {
-        id: opencmd
-        command: ["sh", "-c", "$TermSpawn nmtui"]
-    }
-    function open() { opencmd.running = true }
 }

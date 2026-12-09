@@ -5,53 +5,64 @@ import Quickshell.Io
 import ".."
 
 Singleton { id: root
-    property int batteryLevel: 0
-    //! Charge status, e.g. "Full"
-    property string batChargeStatus: "?"
-    //! Extra text, e.g. how long until charged
-    property string batteryExtra: ""
-    property bool batteryCharging: false
+// -- API --
+    property string ico: charging ? (
+          value <= 10 ? "󰢟" :
+          value <= 20 ? "󰢜" :
+          value <= 30 ? "󰂆" :
+          value <= 40 ? "󰂇" :
+          value <= 50 ? "󰂈" :
+          value <= 60 ? "󰢝" :
+          value <= 70 ? "󰂉" :
+          value <= 80 ? "󰢞" :
+          value <= 90 ? "󰂊" :
+          value < 100 ? "󰂋" :
+          "󰂅") : (
+          value <= 10 ? "󰂎" :
+          value <= 20 ? "󰁺" :
+          value <= 30 ? "󰁻" :
+          value <= 40 ? "󰁼" :
+          value <= 50 ? "󰁽" :
+          value <= 60 ? "󰁾" :
+          value <= 70 ? "󰁿" :
+          value <= 80 ? "󰂀" :
+          value <= 90 ? "󰂁" :
+          value < 100 ? "󰂂" :
+          "󰁹")
 
-    readonly property string info: batChargeStatus + "\n" + batteryLevel + "%\n" + batteryExtra
-
-    property color col: batteryCharging ? (
-        batteryLevel <= 10 ? Theme.colRed :
-        batteryLevel <= 20 ? Theme.colOrange :
-        batteryLevel <= 35 ? Theme.colYellow :
-        batteryLevel <= 50 ? Theme.colIndigo :
-        batteryLevel <= 60 ? Theme.colPurple :
+    property color col: charging ? (
+        value <= 10 ? Theme.colRed :
+        value <= 20 ? Theme.colOrange :
+        value <= 35 ? Theme.colYellow :
+        value <= 50 ? Theme.colIndigo :
+        value <= 60 ? Theme.colPurple :
         Theme.colGreen
     ) : (
-        batteryLevel <= 15 ? Theme.colRed :
-        batteryLevel <= 40 ? Theme.colOrange :
-        batteryLevel <= 60 ? Theme.colYellow :
+        value <= 15 ? Theme.colRed :
+        value <= 40 ? Theme.colOrange :
+        value <= 60 ? Theme.colYellow :
         Theme.colGreen
     )
 
-    property string ico: batteryCharging ? (
-          batteryLevel <= 10 ? "󰢟" :
-          batteryLevel <= 20 ? "󰢜" :
-          batteryLevel <= 30 ? "󰂆" :
-          batteryLevel <= 40 ? "󰂇" :
-          batteryLevel <= 50 ? "󰂈" :
-          batteryLevel <= 60 ? "󰢝" :
-          batteryLevel <= 70 ? "󰂉" :
-          batteryLevel <= 80 ? "󰢞" :
-          batteryLevel <= 90 ? "󰂊" :
-          batteryLevel < 100 ? "󰂋" :
-          "󰂅") : (
-          batteryLevel <= 10 ? "󰂎" :
-          batteryLevel <= 20 ? "󰁺" :
-          batteryLevel <= 30 ? "󰁻" :
-          batteryLevel <= 40 ? "󰁼" :
-          batteryLevel <= 50 ? "󰁽" :
-          batteryLevel <= 60 ? "󰁾" :
-          batteryLevel <= 70 ? "󰁿" :
-          batteryLevel <= 80 ? "󰂀" :
-          batteryLevel <= 90 ? "󰂁" :
-          batteryLevel < 100 ? "󰂂" :
-          "󰁹")
+    property var info: [
+        { type: 'text', bold: true, conts: fullval },
+        { type: 'text', conts: chargeStatus + (extraInfo? "\n"+extraInfo : "") },
+    ]
 
+    property int value: 0
+    property string fullval: (ready ? value : "-") + "%"
+    property bool ready: false
+
+
+// -- Public --
+    //! Charge status, e.g. "Full"
+    property string chargeStatus: "?"
+    //! Extra text, e.g. how long until charged
+    property string extraInfo: ""
+    property bool charging: false
+
+
+// -- Internals --
     // Battery level
     Process {
         id: batteryProc
@@ -60,11 +71,11 @@ Singleton { id: root
         stdout: SplitParser {
             onRead: data => {
                 if (!data) return
-                root.batteryLevel = parseInt(data.trim()) || 0
+                root.value = parseInt(data.trim()) || 0
+                root.ready = true
             }
         }
     }
-
     // Battery charging status
     Process {
         id: batteryStatusProc
@@ -73,12 +84,11 @@ Singleton { id: root
         stdout: SplitParser {
             onRead: data => {
                 if (!data) return
-                root.batChargeStatus = data.trim()
-                root.batteryCharging = (root.batChargeStatus === "Charging" || root.batChargeStatus === "Full")
+                root.chargeStatus = data.trim()
+                root.charging = (root.chargeStatus === "Charging" || root.chargeStatus === "Full")
             }
         }
     }
-
     // Time left
     Process {
         id: batteryTLProc
@@ -87,11 +97,10 @@ Singleton { id: root
         stdout: SplitParser {
             onRead: data => {
                 if (!data) return
-                root.batteryExtra = data.trim()
+                root.extraInfo = data.trim()
             }
         }
     }
-
     // Refresh
     Timer {
         interval: 5000

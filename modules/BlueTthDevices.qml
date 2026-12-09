@@ -41,7 +41,6 @@ ColumnLayout { id: root
                     Layout.fillWidth: true
                     text: row.device.connected ? "Connected" : (row.device.paired ? "Paired" : "")
                     color: root.col
-                    opacity: 0.6
                     font.family: Theme.fontFamily
                     font.pixelSize: Theme.fontSize*0.65
                 }
@@ -74,7 +73,6 @@ ColumnLayout { id: root
         visible: Bluetooth.devices.values.length === 0
         text: "No devices found"
         color: root.col
-        opacity: 0.5
         font.family: Theme.fontFamily
         font.pixelSize: Theme.fontSize*0.8
     }

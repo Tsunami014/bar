@@ -3,25 +3,44 @@ import Quickshell
 import Quickshell.Io
 
 Singleton { id: root
+// -- API --
+    property string ico: w && w.icon ? w.icon : "󰼯"
+
+    property var info: [
+        { type: 'text', bold: true, centre: true,
+            conts: ok
+                ? w.desc + (w.city ? " · " + w.city : "")
+                : (w ? "Weather error" : "No weather data"),
+        },
+        { type: 'sep' },
+        ...(ok ? [
+            { type: 'double', left: "Feels like", right: w.feels + w.tunit },
+            { type: 'double', left: "Humidity",   right: w.humidity + "%" },
+            { type: 'double', left: "High / Low", right: w.high + "° / " + w.low + "°" },
+            { type: 'double', left: "Rain",       right: w.rain + "%" },
+            { type: 'double', left: "Wind",       right: w.wind + " " + w.wunit },
+            { type: 'hr' },
+            { type: 'double', left: "Updated", right: String(w.updated) }
+        ] : (w ? [{ type: 'text', conts: String(w.error) }] : [])),
+        { type: 'sep' },
+        { type: 'button',
+            conts: refreshcmd.running ? "Refreshing..." : "Refresh",
+            pressed: refresh, lit: !refreshcmd.running,
+        },
+    ]
+
+    property string fullval: ok ? (w.temp + w.tunit) : "-"
+
+
+// -- Public --
+    Process { id: refreshcmd; command: ["weather-daemon", "-once"] }
+    function refresh() { refreshcmd.running = true }
+
+
+// -- Internals --
     //! Raw weather data
     property var w: null
     readonly property bool ok: w !== null && !w.error
-
-    property string ico: w && w.icon ? w.icon : "󰼯"
-
-    readonly property string summary: ok ? (w.temp + w.tunit) : "-"
-    readonly property string title: ok
-        ? w.desc + (w.city ? " · " + w.city : "")
-        : (w ? "Weather error" : "No weather data")
-    readonly property var rows: ok ? [
-        { label: "Feels like", value: w.feels + w.tunit },
-        { label: "Humidity",   value: w.humidity + "%" },
-        { label: "High / Low", value: w.high + "° / " + w.low + "°" },
-        { label: "Rain",       value: w.rain + "%" },
-        { label: "Wind",       value: w.wind + " " + w.wunit }
-    ] : (w ? [{ label: "", value: String(w.error) }] : [])
-    readonly property var footer: ok && w.updated !== undefined
-        ? [{ label: "Updated", value: String(w.updated) }] : []
 
     FileView {
         path: Quickshell.env("HOME") + "/.cache/weather.json"

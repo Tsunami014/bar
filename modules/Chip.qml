@@ -6,6 +6,7 @@ import ".."
 
 Bubble { id: root
     property var src
+    property var info: src.info ?? []
 
     // The bubble
     property string ico: src.ico ?? ""
@@ -17,14 +18,6 @@ Bubble { id: root
     Layout.fillWidth: true
     Layout.alignment: Qt.AlignHCenter
 
-    // The popup can be built from options
-    property var switches: src.switches ?? []   // [{title, on, run}]
-    property string info: src.info ?? ""
-    property var actions: src.actions ?? []     // [{text, run, lit}]
-    property bool infoBold: switches.length === 0 && actions.length === 0
-    // or can be entirely custom
-    property Component pop
-
     item: Text {
         anchors.centerIn: parent
         horizontalAlignment: Text.AlignHCenter
@@ -35,43 +28,11 @@ Bubble { id: root
         font.bold: true
     }
 
-    Component { id: rows
-        ColCols {
-            Repeater { model: root.switches.length
-                TitleSwitch {
-                    required property int index
-                    centre: root.switches.length === 1
-                    title: root.switches[index].title
-                    checked: root.switches[index].on
-                    onPressed: root.switches[index].run()
-                }
-            }
-            Txt {
-                visible: root.info !== ""
-                Layout.fillWidth: true
-                font.bold: root.infoBold
-                text: root.info
-            }
-            Repeater { model: root.actions.length
-                Button {
-                    required property int index
-                    Layout.fillWidth: true
-                    type: root.actions[index].lit ? Theme.BublFill : Theme.BublDarkBordr
-                    text: root.actions[index].text
-                    onPressed: root.actions[index].run()
-                }
-            }
-        }
-    }
-
-    LeftPopup {
+    LeftPopup { id: pop
         prioritiseHover: true
         touchdblstick: true
         onExpandChanged: if (expand && root.src.refresh) root.src.refresh()
-        Loader {
-            sourceComponent: root.pop ?? rows
-            onLoaded: if (item.col !== undefined) item.col = Qt.binding(() => root.col)
-        }
+        InfoRender { col: root.col; items: root.info }
     }
     ClickArea {
         enabled: root.click !== null

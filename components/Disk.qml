@@ -4,16 +4,26 @@ import Quickshell.Io
 import QtQuick
 
 Singleton { id: root
+// -- API --
     property string ico: ""
 
-    readonly property string summary: free + " (" + (used == -1 ? "-" : used) + "%)"
-    readonly property string title: "Used / Total"
-    readonly property var rows: mounts
-    readonly property var footer: [{ label: "Free (/)", value: diskFree }]
+    property var info: [
+        { type: 'text', conts: "Used / Total", centre: true },
+        { type: 'sep' },
+        ...mounts,
+        { type: 'hr' },
+        { type: 'double', left: "Free (/)", right: free },
+    ]
 
+    property int value: 0
+    property string fullval: `${ready ? value : "-"}% (${free})`
+    property bool ready: false
+
+
+// -- Internals --
+    //! Amount free on /
     property string free: "-"
-    //! Used percentage
-    property int used: -1
+
     property var mounts: []
     property var tmpMounts: []
     property var seenSources: ({})
@@ -37,13 +47,17 @@ Singleton { id: root
                 const [src, target, size, used, avail, pct] = p
                 if (target === "/") {
                     root.free = avail
-                    root.used = parseInt(pct) || 0
+                    root.value = parseInt(pct) || 0
+                    root.ready = true
                 }
                 // skip btrfs subvolumes / bind mounts of an already-listed device
                 if (root.seenSources[src] || root.tmpMounts.length >= 4) return
                 root.seenSources[src] = true
 
-                const t = root.tmpMounts.concat([{ label: target, value: `${used} / ${size}` }])
+                const t = root.tmpMounts.concat([
+                    { type: "double",
+                        left: target, right: `${used} / ${size}` }
+                ])
                 root.tmpMounts = t
                 root.mounts = t
             }

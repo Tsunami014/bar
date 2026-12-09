@@ -7,6 +7,31 @@ import "../modules"
 import ".."
 
 Singleton { id: root
+// -- API --
+    property string ico: (
+        enabled == 0? "󰂲" :
+        connCount == 0? "" :
+        "󰂱")
+
+    Process { id: opencmd; command: ["blueman-manager"] }
+    function open() { opencmd.running = true }
+
+    property var info: [
+        { type: 'swtch',
+            conts: "Bluetooth", centre: false, checked: enabled, pressed: toggle,
+        }, { type: 'swtch',
+            conts: "Scan", centre: false, checked: scanning, pressed: toggleScan,
+        },
+        { type: 'sep' },
+        { type: 'custom', file: "../modules/BlueTthDevices.qml" },
+        { type: 'sep' },
+        { type: 'button', conts: "Settings", pressed: open },
+    ]
+
+    property string fullval: connCount + " devices"
+
+
+// -- Public --
     readonly property bool enabled: Bluetooth.defaultAdapter && Bluetooth.defaultAdapter.enabled
     //! Connected count
     readonly property int connCount: {
@@ -15,22 +40,6 @@ Singleton { id: root
             for (let i = 0; i < Bluetooth.devices.values.length; i++)
                 if (Bluetooth.devices.values[i].connected) n++
         return n
-    }
-
-    property string ico: (
-        enabled == 0? "󰂲" :
-        connCount == 0? "" :
-        "󰂱")
-
-
-    // Clears a soft rfkill block, then powers the adapter on once that's done
-    Process {
-        id: rfkillUnblock
-        command: ["rfkill", "unblock", "bluetooth"]
-        onExited: {
-            if (Bluetooth.defaultAdapter)
-                Bluetooth.defaultAdapter.enabled = true
-        }
     }
 
     function toggle() {
@@ -50,9 +59,14 @@ Singleton { id: root
     }
 
 
+// -- Internals --
+    // Clears a soft rfkill block, then powers the adapter on once that's done
     Process {
-        id: opencmd
-        command: ["blueman-manager"]
+        id: rfkillUnblock
+        command: ["rfkill", "unblock", "bluetooth"]
+        onExited: {
+            if (Bluetooth.defaultAdapter)
+                Bluetooth.defaultAdapter.enabled = true
+        }
     }
-    function open() { opencmd.running = true }
 }
