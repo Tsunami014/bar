@@ -1,6 +1,5 @@
 import QtQuick
-import ".."
-import "base"
+import "../.."
 
 Item {
     id: root

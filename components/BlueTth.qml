@@ -23,7 +23,7 @@ Singleton { id: root
             conts: "Scan", centre: false, checked: scanning, pressed: toggleScan,
         },
         { type: 'sep' },
-        { type: 'custom', file: "../modules/BlueTthDevices.qml" },
+        { type: 'custom', file: "../modules/base/BlueTthDevices.qml" },
         { type: 'sep' },
         { type: 'button', conts: "Settings", pressed: open },
     ]

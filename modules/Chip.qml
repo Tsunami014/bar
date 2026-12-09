@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
-import "base/"
-import "left/"
+import "base"
+import "left"
 import ".."
 
 Bubble { id: root
