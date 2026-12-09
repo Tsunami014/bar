@@ -18,7 +18,18 @@ MOBase {
             rightMargin: margin + Theme.barBorder
         }
         visible: false
-        Item { id: innerItems }
+        Item { id: innerItems
+            readonly property real wanted: {
+                let w = 0
+                for (const c of children) w = Math.max(w, c.implicitWidth > 0 ? c.implicitWidth : c.width)
+                return w
+            }
+            readonly property real hwanted: {
+                let h = 0
+                for (const c of children) h = Math.max(h, c.implicitHeight > 0 ? c.implicitHeight : c.height)
+                return h
+            }
+        }
     }
     Loader {
         id: loader
@@ -36,8 +47,8 @@ MOBase {
                 }
             }
             mask: Region { item: popRect }
-            implicitWidth: Theme.align((innerItems.childrenRect.width || 1) + outerItems.margin*2 + Theme.barPadding + Theme.barBorder)
-            implicitHeight: Theme.align((innerItems.childrenRect.height || 1) + outerItems.margin*2 + Theme.barRound*2)
+            implicitWidth: Theme.align((innerItems.wanted || 1) + outerItems.margin*2 + Theme.barPadding + Theme.barBorder)
+            implicitHeight: Theme.align((innerItems.hwanted || 1) + outerItems.margin*2 + Theme.barRound*2)
             visible: true
             color: Theme.colTransparent
 
@@ -45,11 +56,11 @@ MOBase {
                 id: popRect
                 anchors {
                     fill: parent
-                    topMargin: Theme.barRound - Theme.barBorder
-                    bottomMargin: Theme.barRound - Theme.barBorder
+                    topMargin: Math.max(0, Theme.barRound - Theme.barBorder)
+                    bottomMargin: Math.max(0, Theme.barRound - Theme.barBorder)
                 }
-                topRightRadius: 10
-                bottomRightRadius: 10
+                topRightRadius: Theme.smallRadius
+                bottomRightRadius: Theme.smallRadius
                 color: Theme.colBg
                 border.color: Theme.colBorder
                 border.width: Theme.barBorder
