@@ -1,7 +1,7 @@
-import "../../.."
-import "../../../components"
-import "../../../modules"
-import "../../../modules/right"
+import "../.."
+import "../../components"
+import "../../modules"
+import "../../modules/right"
 
 Stack {
     RightSlider { src: Brightness

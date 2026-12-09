@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
 import Quickshell
+import qs // For Niri
 import "../.."
 import "../base/"
 
@@ -13,7 +14,7 @@ Bubble { id: wrect
     type: Theme.BublDarkBordr
     col: Theme.colSecondary
     padding: 3
-    radius: width*0.45
+    radius: Theme.borderRadius*1.2
     implicitHeight: lay.implicitHeight + fullBordr*2 + vPad*2
 
     function colourForId(id, lighten) {
@@ -27,10 +28,10 @@ Bubble { id: wrect
         spacing: 5
 
         Repeater {
-            model: niri.workspaces
+            model: Niri.workspaces
 
             Bubble { id: dot
-                visible: (niri.workspaces.count == 1) || (model.index > 1 && model.index < niri.workspaces.count)
+                visible: (Niri.workspaces.count == 1) || (model.index > 1 && model.index < Niri.workspaces.count)
 
                 Layout.preferredWidth: model.isActive ? wrect.dotSze : wrect.smlDotSze
                 Layout.preferredHeight: Layout.preferredWidth
@@ -39,7 +40,7 @@ Bubble { id: wrect
                 type: model.isActive? Theme.BublOutline : Theme.BublFlat
                 padding: 0
                 shadowDrop: model.isActive ? 2 : 1
-                radius: width / 2
+                radius: width * Theme.capsuleRound
                 col: wrect.colourForId(model.index-2, model.isActive ? 1.1 : 1.2)
 
                 Behavior on Layout.preferredWidth {
@@ -49,7 +50,7 @@ Bubble { id: wrect
                 MouseArea {
                     anchors.fill: parent
                     cursorShape: Qt.PointingHandCursor
-                    onClicked: niri.focusWorkspaceById(model.id)
+                    onClicked: Niri.focusWorkspaceById(model.id)
                 }
             }
         }

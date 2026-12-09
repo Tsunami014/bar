@@ -55,8 +55,11 @@ Singleton { id: root
         }
     }
 
+    property bool loaded: false
     FileView {
         path: Quickshell.env("HOME") + "/.local/state/theme/current/palette.json"
+        onLoaded: root.loaded = true
+        onLoadFailed: root.loaded = true
         watchChanges: true
         onFileChanged: reload()
         adapter: JsonAdapter {
@@ -117,6 +120,15 @@ Singleton { id: root
 
     readonly property real dpr: Screen.devicePixelRatio
 
+    property QtObject overrides: null
+    function attachOverrides(o) { overrides = o }
+    function detachOverrides(o) { if (overrides === o) overrides = null }
+    // The override for `key` if the layout set one, otherwise `fallback`
+    function pick(key, fallback) {
+        const v = overrides ? overrides[key] : undefined
+        return (v === undefined || v === null) ? fallback : v
+    }
+
     // Smallest whole number of logical px that is also whole device px (4 at 1.25x, 2 at 1.5x, 1 at 1x/2x)
     readonly property int pxStep: {
         for (let s = 1; s < 25; s++)
@@ -132,19 +144,19 @@ Singleton { id: root
     readonly property int barPadding: align(7)
     readonly property int barBaseSze: align(12)
     readonly property int barSpacing: 8
-    readonly property int barRound: align(24)
+    readonly property int barRound: align(pick("barRound", 24))
     readonly property real barSliderLen: snap(Screen.desktopAvailableHeight * (2/9))
 
     // Border stuff
-    readonly property int borderRadius: 15
-    readonly property int smallRadius: 10
-    readonly property double borderWidth: 2.5
-    readonly property int barBorder: align(4)
-    readonly property int creamWidth: 3
+    readonly property int borderRadius: pick("borderRadius", 15)
+    readonly property int smallRadius: pick("smallRadius", 10)
+    readonly property double borderWidth: pick("borderWidth", 2.5)
+    readonly property int barBorder: align(pick("barBorder", 4))
+    readonly property int creamWidth: pick("creamWidth", 3)
 
     // Misc
     property bool expandLock: false
-    readonly property double sliderRound: 0.45 // Must be >0 and <=0.5
+    readonly property double capsuleRound: Math.min(0.5, Math.max(0.01, pick("capsuleRound", 0.45))) // >0 and <=0.5
     readonly property real lighten: pal.lighten
 
     enum BublTyps {

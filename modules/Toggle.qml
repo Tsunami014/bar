@@ -21,7 +21,7 @@ Item {
         type: root.type
         padding: 0
         shadowDrop: 2
-        radius: height / 2
+        radius: height * Theme.capsuleRound
 
         col: root.checked ? root.accent : Theme.colMuted2
 
@@ -34,7 +34,7 @@ Item {
 
             height: track.height - inset * 2
             width: height
-            radius: height / 2
+            radius: height * Theme.capsuleRound
             anchors.verticalCenter: parent.verticalCenter
 
             x: root.checked ? track.width - width - inset : inset

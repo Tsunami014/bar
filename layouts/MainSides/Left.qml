@@ -1,10 +1,10 @@
 import QtQuick
 import QtQuick.Layouts
-import "../../.."
-import "../../../components"
-import "../../../modules"
-import "../../../modules/base"
-import "../../../modules/left"
+import "../.."
+import "../../components"
+import "../../modules"
+import "../../modules/base"
+import "../../modules/left"
 
 Rectangle {
     ColumnLayout {
@@ -18,7 +18,7 @@ Rectangle {
         CmdBtn {
             type: Theme.BublFill
             Layout.fillWidth: true
-            radius: width*0.4
+            radius: Theme.borderRadius*1.2
             implicitHeight: parent.width
             col: Theme.colIndigo
             col2: Theme.colPurple

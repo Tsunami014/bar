@@ -16,7 +16,7 @@ Slider {
     property int _rawval: Math.round(slider.value)
     property int val: Math.max(0, Math.min(100, _rawval))
 
-    property int radius: width * Theme.sliderRound
+    property int radius: width * Theme.capsuleRound
 
     property bool handleHovered: false
     readonly property bool dragging: dragArea.pressed
@@ -79,7 +79,7 @@ Slider {
     handle: Bubble { id: hnd
         width: parent.width
         radius: slider.radius
-        height: radius*2
+        height: width
         anchors.bottom: parent.bottom
         // Handle travels the full track: bottom edge at 0, top edge at 100
         anchors.bottomMargin: (parent.height - height) * slider.position

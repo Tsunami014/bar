@@ -1,8 +1,8 @@
 import QtQuick
-import "../../.."
-import "../../../components"
-import "../../../modules/base"
-import "../../../modules/bottom"
+import "../.."
+import "../../components"
+import "../../modules/base"
+import "../../modules/bottom"
 
 Item { id: root
     anchors.fill: parent

@@ -5,7 +5,7 @@ import "../.."
 Shape {
     id: root
     property var columns: []
-    property real rad: 20
+    property real rad: Theme.borderRadius
 
     readonly property string outline: buildOutline()
 

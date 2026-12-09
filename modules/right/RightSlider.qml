@@ -38,7 +38,6 @@ Rectangle { id: root
         fillcol: parent.fillcol
         handlecol: parent.handlecol
         orientation: Qt.Vertical
-        radius: width/2
         anchors {
             fill: parent
             margins: Theme.barPadding+Theme.barBorder

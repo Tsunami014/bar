@@ -42,7 +42,7 @@ LeftPopup {
                         type: Theme.BublDark
                         implicitWidth: rowLayout2.implicitWidth + Theme.barBorder * 2
                         implicitHeight: rowLayout2.implicitHeight + Theme.barBorder * 2
-                        radius: height / 2
+                        radius: Theme.borderRadius
                         col: main.col
 
                         RowLayout {

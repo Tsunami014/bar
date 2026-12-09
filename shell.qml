@@ -1,23 +1,41 @@
-//@ pragma UseQApplication
 import QtQuick
 import Quickshell
-import Niri
 
-import "layouts/classic" as Classic
+import "layouts"
 
 ShellRoot { id: root
-    Niri {
-        id: niri
-        Component.onCompleted: connect()
+    property var known: []
+    property bool ready: false
 
-        onConnected: console.info("Connected to niri")
-        onErrorOccurred: function(error) {
-            console.error("Niri error:", error)
-        }
+    PersistentProperties {
+        id: persist
+        reloadableId: "shellState"
+        property string layout: ""
     }
 
-    readonly property var layouts: ["classic"]
-    readonly property string layout: layouts.includes(Theme.layout) ? Theme.layout : "classic"
+    readonly property string target: Theme.loaded ? Theme.layout : persist.layout
+    readonly property bool settled: Theme.loaded || persist.layout !== ""
 
-    LazyLoader { active: root.layout === "classic"; Classic.Main {} }
+    readonly property string layout: !ready || !settled ? ""
+        : known.includes(target) ? target
+        : "main"
+
+    // Remember the resolved layout, but only once the real value is known
+    onLayoutChanged: if (Theme.loaded && layout !== "") persist.layout = layout
+
+    Component.onCompleted: {
+        Niri
+        ready = true
+    }
+
+
+    component Slot: LazyLoader {
+        required property string name
+        active: root.layout === name
+        Component.onCompleted: root.known = [...root.known, name]
+    }
+
+
+    Slot { name: "main"; Main {} }
+    Slot { name: "term"; Term {} }
 }

@@ -10,7 +10,7 @@ Singleton { id: root
         { type: 'text', conts: format("dd/MM/yy\nt") },
     ]
 
-    property int value: clock.minutes? (clock.hours*60 + clock.minutes)*100 / (24*60) : -1
+    property int value: (clock.hours*60 + clock.minutes)*100 / (24*60) ?? -1
     property string fullval: (ready ? format("hh:mm") : "-")
     property bool ready: value !== -1
 

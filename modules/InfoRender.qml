@@ -13,7 +13,7 @@ ColumnLayout { id: root
             readonly property real vMargin: Theme.barSpacing
             readonly property real hMargin: Theme.barSpacing
             height: 3
-            radius: height / 2
+            radius: height * Theme.capsuleRound
             color: root.col
         }
         property Component sep: Item {
