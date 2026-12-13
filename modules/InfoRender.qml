@@ -25,8 +25,8 @@ ColumnLayout { id: root
             font.bold: entry.bold ?? false
             horizontalAlignment: entry.centre ? Text.AlignHCenter : Text.AlignLeft
         }
-        property Component double: RowLayout { id: dbl; readonly property var entry: parent.modelData
-            spacing:Theme.barSpacing
+        property Component double: RowLayout { id: dbl; readonly property var entry: parent.entry
+            spacing: Theme.barSpacing
 
             Txt {
                 text: dbl.entry.left ?? ""
@@ -40,7 +40,7 @@ ColumnLayout { id: root
                 font.bold: dbl.entry.rightbold ?? true
             }
         }
-        property Component swtch: TitleSwitch { readonly property var entry: parent.modelData
+        property Component swtch: TitleSwitch { readonly property var entry: parent.entry
             readonly property real vMargin: 2
             col: root.col
             title: entry.conts ?? ""
@@ -48,7 +48,7 @@ ColumnLayout { id: root
             centre: entry.centre ?? true
             onPressed: { if (entry.pressed) entry.pressed() }
         }
-        property Component button: Button { readonly property var entry: parent.modelData
+        property Component button: Button { readonly property var entry: parent.entry
             readonly property real vMargin: 2
             col: root.col
             type: entry.lit ? Theme.BublFill : Theme.BublDarkBordr
@@ -57,18 +57,17 @@ ColumnLayout { id: root
         }
         property Component custom: BoundComponent {
             property color col: root.col
-            source: parent.modelData.file
+            source: parent.entry.file
         }
     }
 
     Repeater {
-        model: root.items
+        model: root.items?.length ?? 0
         delegate: Loader {
-            required property var modelData
-            property var entry: modelData
-            sourceComponent: root.types[modelData.type]
+            required property int index
+            readonly property var entry: root.items?.[index]
+            sourceComponent: entry ? root.types[entry.type] : null
             Layout.fillWidth: true
-
             Layout.topMargin: item?.vMargin ?? 0
             Layout.bottomMargin: item?.vMargin ?? 0
             Layout.leftMargin: item?.hMargin ?? 0

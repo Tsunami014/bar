@@ -11,8 +11,8 @@ Shape { id: root
     readonly property bool rightStep: rightH < height - 0.01
     readonly property string outline: build()
 
-    layer.enabled: true
-    layer.samples: 4
+    preferredRendererType: Shape.CurveRenderer
+    antialiasing: true
 
     function build() {
         const b = Theme.barBorder

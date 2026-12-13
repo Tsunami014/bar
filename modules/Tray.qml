@@ -44,6 +44,7 @@ GridLayout { id: root
                     bottom: root.horizontal ? parent.bottom : undefined
                 }
                 source: modelData.icon
+                sourceSize: Qt.size(Theme.fontSize*2*Theme.dpr, Theme.fontSize*2*Theme.dpr)
                 fillMode: Image.PreserveAspectFit
             }
             Hit {
@@ -59,7 +60,7 @@ GridLayout { id: root
             Loader {
                 id: menuLoader
                 anchors.fill: parent
-                active: modelData.hasMenu
+                active: modelData.hasMenu && midrev.expand
                 sourceComponent: TrayPop { edge: root.edge; rev: midrev }
             }
         }
