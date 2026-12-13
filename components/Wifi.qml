@@ -35,7 +35,7 @@ Singleton { id: root
 
     readonly property int value: linked ? Math.round(active.signalStrength * 100) : 0
     property string fullval: (ready ? value : "-") + "%"
-    property bool ready: linked && active
+    property bool ready: linked && active !== null
 
 
 // -- Public --

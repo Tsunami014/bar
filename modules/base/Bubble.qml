@@ -25,7 +25,7 @@ Rectangle { id: root
     readonly property real fullBordr: Theme.bubblePad*padAmnt + Theme.borderWidth + activeCreamWid
 
     // CHNG
-    property bool hang: type !== Theme.BublFlat && type !== Theme.BublFlatDark && type !== Theme.BublFlat
+    property bool hang: type !== Theme.BublFlat && type !== Theme.BublFlatDark
         && shadowAmnt != 0
 
     implicitWidth: content.childrenRect.width + fullBordr*2

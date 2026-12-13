@@ -29,11 +29,10 @@ Singleton { id: root
     property string fullval: (ready ? value : "-") + "%"
     property bool ready: false
 
-    Process { id: writer }
     function set(pct) {
         root.value = Math.round(pct)
-        writer.command = ["brightnessctl", "set", root.value + "%"]
-        writer.running = true
+        root.pending = root.value
+        if (!writer.running) flush()
     }
 
 
@@ -44,15 +43,22 @@ Singleton { id: root
 // -- Internals --
     Process {
         id: reader
-        command: ["sh", "-c", "brightnessctl info | grep -o -P '[0-9]+(?=%)' -m 1"]
-        stdout: SplitParser {
-            onRead: data => {
-                if (!data) return
-                const v = parseInt(data.trim())
-                root.value = isNaN(v) ? 100 : v
-                root.ready = true
-            }
-        }
+        command: ["brightnessctl", "-m"]            // name,class,cur,pct%,max
+        stdout: SplitParser { onRead: data => {
+            const v = parseInt((data.split(",")[3] ?? "").replace("%", ""))
+            root.value = isNaN(v) ? 100 : v
+            root.ready = true
+        }}
     }
     Component.onCompleted: refresh()
+
+    property int pending: -1
+    Process { id: writer
+        onRunningChanged: if (!running && root.pending >= 0) root.flush()
+    }
+    function flush() {
+        writer.command = ["brightnessctl", "set", root.pending + "%"]
+        root.pending = -1
+        writer.running = true
+    }
 }

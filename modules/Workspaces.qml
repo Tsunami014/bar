@@ -61,7 +61,7 @@ Bubble { id: wrect
                     NumberAnimation { duration: 120; easing.type: Easing.OutCubic }
                 }
 
-                Hit { onPressed: root.pressed() }
+                Hit { onPressed: Niri.focusWorkspaceById(model.id) }
             }
         }
     }

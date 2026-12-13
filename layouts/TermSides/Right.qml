@@ -5,12 +5,6 @@ import "../../components"
 import "../../modules"
 
 ColumnLayout { id: root
-    anchors {
-        left: parent.left; right: parent.right
-        top: top.bottom; bottom: bottom.top
-        topMargin: Theme.barSpacing
-        bottomMargin: Theme.barSpacing
-    }
     spacing: Theme.barSpacing
 
     SrcSlider { src: Brightness
