@@ -113,6 +113,7 @@ Slider {
         id: dragArea
         anchors.fill: parent
         preventStealing: true
+        cursorShape: Qt.OpenHandCursor
         property real grabOffset: 0
 
         // handle centre sits hh/2 .. length-hh/2

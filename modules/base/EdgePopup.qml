@@ -1,12 +1,10 @@
 import QtQuick
 import Quickshell
 import "../.."
+import "../mouse"
 
-MOBase {
-    id: marea
-
+Hover { id: root
     property int edge: Edges.Left
-    property MOBase barArea: null
     // How far the bar's own padding reaches under the popup, where the two join
     property real attachPad: Theme.barPadding
 
@@ -19,17 +17,15 @@ MOBase {
     // the popup stops this far short of each end (along the bar) so the bar's corners fit
     readonly property real endInset: Math.max(0, Theme.barRound - Theme.barBorder)
 
-    group: "popup-" + edge
-
     Item {
         id: outerItems
         property int margin: 5
         anchors {
             fill: parent
-            topMargin: margin + (marea.edge === Edges.Top ? marea.attachPad : Theme.barBorder)
-            bottomMargin: margin + (marea.edge === Edges.Bottom ? marea.attachPad : Theme.barBorder)
-            leftMargin: margin + (marea.edge === Edges.Left ? marea.attachPad : Theme.barBorder)
-            rightMargin: margin + (marea.edge === Edges.Right ? marea.attachPad : Theme.barBorder)
+            topMargin: margin + (root.edge === Edges.Top ? root.attachPad : Theme.barBorder)
+            bottomMargin: margin + (root.edge === Edges.Bottom ? root.attachPad : Theme.barBorder)
+            leftMargin: margin + (root.edge === Edges.Left ? root.attachPad : Theme.barBorder)
+            rightMargin: margin + (root.edge === Edges.Right ? root.attachPad : Theme.barBorder)
         }
         visible: false
         Item { id: innerItems
@@ -48,26 +44,26 @@ MOBase {
     Loader {
         id: loader
         anchors.fill: parent
-        active: marea.expand
+        active: root.rev.expand
         sourceComponent: PopupWindow {
             id: pop
             anchor {
-                item: marea
-                gravity: marea.outward
+                item: root
+                gravity: root.outward
                 adjustment: PopupAdjustment.Slide
                 rect {
                     // the middle of the side of the item that faces away from the bar
-                    x: marea.edge === Edges.Left ? marea.width : marea.edge === Edges.Right ? 0 : marea.width/2
-                    y: marea.edge === Edges.Top ? marea.height : marea.edge === Edges.Bottom ? 0 : marea.height/2
+                    x: root.edge === Edges.Left ? root.width : root.edge === Edges.Right ? 0 : root.width/2
+                    y: root.edge === Edges.Top ? root.height : root.edge === Edges.Bottom ? 0 : root.height/2
                 }
             }
             mask: Region { item: popRect }
-            implicitWidth: Theme.align((innerItems.wanted || 1) + outerItems.margin*2 + (marea.vertical
-                ? marea.attachPad + Theme.barBorder
+            implicitWidth: Theme.align((innerItems.wanted || 1) + outerItems.margin*2 + (root.vertical
+                ? root.attachPad + Theme.barBorder
                 : Theme.barRound*2))
-            implicitHeight: Theme.align((innerItems.hwanted || 1) + outerItems.margin*2 + (marea.vertical
+            implicitHeight: Theme.align((innerItems.hwanted || 1) + outerItems.margin*2 + (root.vertical
                 ? Theme.barRound*2
-                : marea.attachPad + Theme.barBorder))
+                : root.attachPad + Theme.barBorder))
             visible: true
             color: Theme.colTransparent
 
@@ -75,16 +71,16 @@ MOBase {
                 id: popRect
                 anchors {
                     fill: parent
-                    topMargin: marea.vertical ? marea.endInset : 0
-                    bottomMargin: marea.vertical ? marea.endInset : 0
-                    leftMargin: marea.vertical ? 0 : marea.endInset
-                    rightMargin: marea.vertical ? 0 : marea.endInset
+                    topMargin: root.vertical ? root.endInset : 0
+                    bottomMargin: root.vertical ? root.endInset : 0
+                    leftMargin: root.vertical ? 0 : root.endInset
+                    rightMargin: root.vertical ? 0 : root.endInset
                 }
                 // only the corners on the far side from the bar are rounded
-                topLeftRadius: marea.edge === Edges.Right || marea.edge === Edges.Bottom ? Theme.smallRadius : 0
-                topRightRadius: marea.edge === Edges.Left || marea.edge === Edges.Bottom ? Theme.smallRadius : 0
-                bottomLeftRadius: marea.edge === Edges.Right || marea.edge === Edges.Top ? Theme.smallRadius : 0
-                bottomRightRadius: marea.edge === Edges.Left || marea.edge === Edges.Top ? Theme.smallRadius : 0
+                topLeftRadius: root.edge === Edges.Right || root.edge === Edges.Bottom ? Theme.smallRadius : 0
+                topRightRadius: root.edge === Edges.Left || root.edge === Edges.Bottom ? Theme.smallRadius : 0
+                bottomLeftRadius: root.edge === Edges.Right || root.edge === Edges.Top ? Theme.smallRadius : 0
+                bottomRightRadius: root.edge === Edges.Left || root.edge === Edges.Top ? Theme.smallRadius : 0
                 color: Theme.colBg
                 border.color: Theme.colBorder
                 border.width: Theme.barBorder
@@ -96,47 +92,46 @@ MOBase {
             // covers the popup's border where it meets the bar
             Rectangle {
                 anchors {
-                    left: marea.edge === Edges.Left || !marea.vertical ? parent.left : undefined
-                    right: marea.edge === Edges.Right || !marea.vertical ? parent.right : undefined
-                    top: marea.edge === Edges.Top || marea.vertical ? parent.top : undefined
-                    bottom: marea.edge === Edges.Bottom || marea.vertical ? parent.bottom : undefined
+                    left: root.edge === Edges.Left || !root.vertical ? parent.left : undefined
+                    right: root.edge === Edges.Right || !root.vertical ? parent.right : undefined
+                    top: root.edge === Edges.Top || root.vertical ? parent.top : undefined
+                    bottom: root.edge === Edges.Bottom || root.vertical ? parent.bottom : undefined
                 }
-                implicitWidth: marea.vertical ? Math.max(Theme.barBorder, marea.attachPad) : 0
-                implicitHeight: marea.vertical ? 0 : Math.max(Theme.barBorder, marea.attachPad)
+                implicitWidth: root.vertical ? Math.max(Theme.barBorder, root.attachPad) : 0
+                implicitHeight: root.vertical ? 0 : Math.max(Theme.barBorder, root.attachPad)
                 color: Theme.colBg
             }
             // The two inward corners where the popup meets the bar.
             // The first is at the top (or the left, on a top/bottom bar), the second at the other end.
             Corner {
                 anchors {
-                    left: marea.edge === Edges.Left || !marea.vertical ? parent.left : undefined
-                    right: marea.edge === Edges.Right ? parent.right : undefined
-                    top: marea.edge === Edges.Top || marea.vertical ? parent.top : undefined
-                    bottom: marea.edge === Edges.Bottom ? parent.bottom : undefined
-                    leftMargin: marea.edge === Edges.Left ? marea.attachPad : 0
-                    rightMargin: marea.edge === Edges.Right ? marea.attachPad : 0
-                    topMargin: marea.edge === Edges.Top ? marea.attachPad : 0
-                    bottomMargin: marea.edge === Edges.Bottom ? marea.attachPad : 0
+                    left: root.edge === Edges.Left || !root.vertical ? parent.left : undefined
+                    right: root.edge === Edges.Right ? parent.right : undefined
+                    top: root.edge === Edges.Top || root.vertical ? parent.top : undefined
+                    bottom: root.edge === Edges.Bottom ? parent.bottom : undefined
+                    leftMargin: root.edge === Edges.Left ? root.attachPad : 0
+                    rightMargin: root.edge === Edges.Right ? root.attachPad : 0
+                    topMargin: root.edge === Edges.Top ? root.attachPad : 0
+                    bottomMargin: root.edge === Edges.Bottom ? root.attachPad : 0
                 }
-                rx: marea.vertical ? (marea.edge === Edges.Right ? 1 : 0) : 1
-                ry: marea.vertical ? 1 : (marea.edge === Edges.Bottom ? 1 : 0)
+                rx: root.vertical ? (root.edge === Edges.Right ? 1 : 0) : 1
+                ry: root.vertical ? 1 : (root.edge === Edges.Bottom ? 1 : 0)
             }
             Corner {
                 anchors {
-                    left: marea.edge === Edges.Left ? parent.left : undefined
-                    right: marea.edge === Edges.Right || !marea.vertical ? parent.right : undefined
-                    top: marea.edge === Edges.Top ? parent.top : undefined
-                    bottom: marea.edge === Edges.Bottom || marea.vertical ? parent.bottom : undefined
-                    leftMargin: marea.edge === Edges.Left ? marea.attachPad : 0
-                    rightMargin: marea.edge === Edges.Right ? marea.attachPad : 0
-                    topMargin: marea.edge === Edges.Top ? marea.attachPad : 0
-                    bottomMargin: marea.edge === Edges.Bottom ? marea.attachPad : 0
+                    left: root.edge === Edges.Left ? parent.left : undefined
+                    right: root.edge === Edges.Right || !root.vertical ? parent.right : undefined
+                    top: root.edge === Edges.Top ? parent.top : undefined
+                    bottom: root.edge === Edges.Bottom || root.vertical ? parent.bottom : undefined
+                    leftMargin: root.edge === Edges.Left ? root.attachPad : 0
+                    rightMargin: root.edge === Edges.Right ? root.attachPad : 0
+                    topMargin: root.edge === Edges.Top ? root.attachPad : 0
+                    bottomMargin: root.edge === Edges.Bottom ? root.attachPad : 0
                 }
-                rx: marea.vertical ? (marea.edge === Edges.Right ? 1 : 0) : 0
-                ry: marea.vertical ? 0 : (marea.edge === Edges.Bottom ? 1 : 0)
+                rx: root.vertical ? (root.edge === Edges.Right ? 1 : 0) : 0
+                ry: root.vertical ? 0 : (root.edge === Edges.Bottom ? 1 : 0)
             }
-            MouseOverlay { area: marea }
-            MouseOverlay { area: marea.barArea }
+            Hover { rev: root.rev }
         }
     }
     default property alias contentIts: innerItems.data

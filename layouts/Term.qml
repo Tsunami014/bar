@@ -23,15 +23,13 @@ Scope {
     }
     ExpandBar { id: topBar
         edge: Edges.Top
-        area.touchdblstick: true
-        area.prioritiseHover: true
         expandedThickness: Theme.align(Theme.fontSize*2.5 + Theme.barPadding*2)
         growPadding: Theme.snap(Theme.barPadding/2)
         expanded: Top {
             anchors.fill: parent
             anchors.leftMargin: Theme.barBaseSze*1.5
             anchors.rightMargin: Theme.barBaseSze*1.5
-            area: topBar.area
+            rev: topBar.rev
         }
     }
     After { windows: [bottomBar, topBar]; Scope {
@@ -44,7 +42,6 @@ Scope {
                 anchors.fill: parent
                 anchors.topMargin: Theme.barPadding
                 anchors.bottomMargin: Theme.barPadding
-                area: rightBar.area
             }
         }
     }}

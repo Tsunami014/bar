@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Layouts
 import Quickshell
 import "base"
+import "mouse"
 import ".."
 
 Bubble { id: root
@@ -36,14 +37,20 @@ Bubble { id: root
     }
 
     EdgePopup { id: pop
+        rev: thisrev
         edge: root.edge
-        prioritiseHover: true
-        touchdblstick: true
         InfoRender { col: root.col; items: root.info }
     }
-    ClickArea {
-        enabled: root.click !== null
-        touch: false
-        onPressed: root.click()
+
+    Hit {
+        rev: thisrev
+        cursorShape: root.click !== null ? Qt.PointingHandCursor : undefined
+        onPressed: touch => { if (!touch && root.click) root.click() }
     }
+    property Reveal rev: null
+    Reveal { id: thisrev
+        link: root.rev
+        clickOpen: false
+    }
+    property alias group: thisrev.group
 }

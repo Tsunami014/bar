@@ -6,8 +6,6 @@ import "../.."
 
 EdgePopup {
     id: pop
-    allowhover: 1
-    externalPress: true
     ColumnLayout {
         Text {
             text: modelData.title || modelData.tooltipTitle
@@ -76,8 +74,7 @@ EdgePopup {
 
                         onPressed: {
                             modelData.triggered()
-                            pop.expandCounts = 0
-                            pop.forceShut()
+                            pop.rev.close()
                         }
                     }
                 }

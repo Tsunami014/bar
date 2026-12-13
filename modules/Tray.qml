@@ -4,11 +4,15 @@ import Quickshell
 import Quickshell.Services.SystemTray
 import ".."
 import "base"
+import "mouse"
 
 GridLayout { id: root
     property int edge: Edges.Left
-    property MOBase barArea: null
     readonly property bool horizontal: edge === Edges.Top || edge === Edges.Bottom
+    property bool delay: true // Whether to delay the popup hover open
+
+    property Reveal rev: null
+    property string group: ""
 
     columns: horizontal ? 1000 : 1  // 1000 = "never wrap"
     rowSpacing: 5
@@ -42,30 +46,21 @@ GridLayout { id: root
                 source: modelData.icon
                 fillMode: Image.PreserveAspectFit
             }
+            Hit {
+                rev: midrev
+                onPressed: touch => { if (touch) modelData.activate() }
+            }
+            WheelHandler { onWheel: e => modelData.scroll(e.angleDelta.y, false) }
+            Reveal { id: midrev
+                group: root.group
+                allowhover: delay? 1 : 2
+                link: root.rev
+            }
             Loader {
                 id: menuLoader
                 anchors.fill: parent
                 active: modelData.hasMenu
-                sourceComponent: TrayPop { edge: root.edge; barArea: root.barArea }
-            }
-            MouseOverlay {
-                anchors.fill: parent
-                area: root.barArea
-                acceptedButtons: Qt.RightButton
-                cursorShape: Qt.PointingHandCursor
-                onPressed: mouse => {
-                    if (mouse.source === Qt.MouseEventNotSynthesized)
-                        modelData.activate()
-                }
-                onWheel: wheel => modelData.scroll(wheel.angleDelta.y, false)
-                TapHandler {
-                    onPressedChanged: {
-                        var p = menuLoader.item
-                        if (!pressed || !p) return
-                        if (p.expand) p.forceShut()
-                        else p.forcexpand = true
-                    }
-                }
+                sourceComponent: TrayPop { edge: root.edge; rev: midrev }
             }
         }
     }

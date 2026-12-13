@@ -7,9 +7,7 @@ import "../modules/bar"
 Scope {
     ExpandBar { id: rightBar
         edge: Edges.Right
-        overhang: Theme.barRound
-        overlayThickness: Theme.fontSize*2 + Theme.barPadding + Theme.barBorder
-        expanded: Right {}
+        expanded: Right { rev: rightBar.rev }
     }
     SolidBar { id: leftBar
         edge: Edges.Left
@@ -22,13 +20,8 @@ Scope {
             edge: Edges.Bottom
             insetStart: leftBar.exclusiveZone
             insetEnd: rightBar.exclusiveZone
-            area.prioritiseHover: true
-            area.touchDelay: 3000
-            overlayThickness: Screen.desktopAvailableHeight / 2
-            keepOverlay: true
-            overlayHover: false  // its columns handle hovering themselves
             expanded: Bottom {
-                area: bottomBar.area
+                rev: bottomBar.rev
                 insetStart: bottomBar.insetStart
                 insetEnd: bottomBar.insetEnd
             }
@@ -37,7 +30,7 @@ Scope {
             edge: Edges.Top
             insetStart: leftBar.exclusiveZone
             insetEnd: rightBar.exclusiveZone
-            area.allowhover: 0
+            rev.allowhover: 0
             expandedThickness: Theme.align(Theme.fontSize*1.5 + Theme.barPadding*2)
             growPadding: Theme.snap(Theme.barPadding/2)
             expanded: Top {

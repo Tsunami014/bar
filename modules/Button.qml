@@ -1,5 +1,6 @@
 import QtQuick
 import "base"
+import "mouse"
 import ".."
 
 Bubble { id: root
@@ -19,5 +20,5 @@ Bubble { id: root
     }
 
     signal pressed()
-    ClickArea { id: click; onPressed: root.pressed() }
+    Hit { onPressed: root.pressed() }
 }

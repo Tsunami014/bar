@@ -8,7 +8,7 @@ Singleton { id: root
     property string ico: ""
 
     property var info: [
-        { type: 'text', conts: "Used / Total", centre: true },
+        { type: 'double', left: "", right: "Used / Total" },
         { type: 'sep' },
         ...mounts,
         { type: 'hr' },

@@ -4,6 +4,7 @@ import Quickshell
 import Quickshell.Widgets
 import Quickshell.Bluetooth
 import "../.."
+import "../mouse"
 import ".."
 
 ColumnLayout { id: root
@@ -64,7 +65,7 @@ ColumnLayout { id: root
                     font.family: Theme.fontFamily
                     font.pixelSize: Theme.fontSize*0.75
                 }
-                ClickArea { onPressed: row.device.forget() }
+                Hit { onPressed: row.device.forget() }
             }
         }
     }

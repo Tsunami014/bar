@@ -1,25 +1,32 @@
 import QtQuick
 import Quickshell
 import "../.."
-import "../base/"
+import "../mouse"
 
-// A thin bar that opens on hover or touch, showing `expanded`.
-// Either the bar itself grows (set expandedThickness), or a window opens
-// beside it (set overlayThickness). An overlay's content needs a
-// `maskRegions` list: the parts that take clicks, the rest lets them through.
+// A thin bar that opens on hover or click, showing `expanded`.
+// Tune how it opens through `rev` (allowhover, clickOpen, ...).
+//
+// Two ways to show the content:
+//  - grow:   set expandedThickness > 0. The bar itself grows while open and
+//            `expanded` only exists while it is open.
+//  - popups: (default) `expanded` exists for the bar's whole life and brings
+//            its own PopupWindows, anchored to items inside it. The popups
+//            decide for themselves when to show, usually from `rev.expand`.
 Bar { id: root
     color: Theme.colTransparent
 
-    property alias area: marea
+    property Reveal rev: Reveal {}
     property Component expanded
     property real collapsedThickness: Theme.barBaseSze
-    property real expandedThickness: 0  // > 0: the bar itself grows to this while open
-    property real growPadding: 0  // grow: space around the content, across the bar
-    property real overlayThickness: 0  // > 0: content goes in a window this thick instead
-    property bool keepOverlay: false  // keep that window around while closed
-    property bool overlayHover: true  // hovering the content keeps the bar open
+    property real expandedThickness: 0  // > 0: grow mode, the bar grows to this while open
+    property real growPadding: 0        // grow mode: space around the content, across the bar
 
-    thickness: expandedThickness > 0 && marea.expand ? expandedThickness : collapsedThickness
+    readonly property bool grows: expandedThickness > 0
+
+    thickness: grows && rev.expand ? expandedThickness : collapsedThickness
+
+    // only the strip takes input, the rest of the window (e.g. the overhang) lets it through
+    mask: Region { item: strip }
 
     Rectangle { id: strip
         color: Theme.colBg
@@ -32,11 +39,10 @@ Bar { id: root
             bottom: root.edge === Edges.Bottom || root.vertical ? parent.bottom : undefined
         }
 
-        MOBase { id: marea }
+        Hit { rev: root.rev; cursorShape: undefined }
 
-        // the bar itself grows to hold the content
         Loader {
-            active: root.expandedThickness > 0 && marea.expand
+            active: !root.grows || root.rev.expand
             sourceComponent: root.expanded
             anchors {
                 fill: parent
@@ -46,11 +52,5 @@ Bar { id: root
                 bottomMargin: root.vertical ? 0 : root.growPadding
             }
         }
-    }
-
-    // a window beside the bar holds the content
-    Loader {
-        active: root.overlayThickness > 0 && (root.keepOverlay || marea.expand)
-        sourceComponent: Item { BarOverlay { bar: root } }
     }
 }

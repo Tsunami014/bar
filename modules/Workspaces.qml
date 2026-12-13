@@ -4,6 +4,7 @@ import Quickshell
 import qs // For Niri
 import ".."
 import "base"
+import "mouse"
 
 Bubble { id: wrect
     property int edge: Edges.Left
@@ -60,11 +61,7 @@ Bubble { id: wrect
                     NumberAnimation { duration: 120; easing.type: Easing.OutCubic }
                 }
 
-                MouseArea {
-                    anchors.fill: parent
-                    cursorShape: Qt.PointingHandCursor
-                    onPressed: Niri.focusWorkspaceById(model.id)
-                }
+                Hit { onPressed: root.pressed() }
             }
         }
     }

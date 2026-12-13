@@ -13,11 +13,8 @@ BotCol { id: root
     property bool full: false  // set by BotPanel
     property bool strongTitle: false
 
-    readonly property Region region: Region { item: root }
-
     Bubble {
         col: root.col
-        Layout.alignment: Qt.AlignBottom
         item: ColumnLayout {
             spacing: Theme.barSpacing
             Loader {

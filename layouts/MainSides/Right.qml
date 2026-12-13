@@ -3,17 +3,21 @@ import QtQuick.Layouts
 import "../.."
 import "../../components"
 import "../../modules"
+import "../../modules/mouse"
 import "../../modules/right"
 
-ColumnLayout {
+ColumnLayout { id: root
+    property Reveal rev: null
+    component RS: RightSlider { rev: root.rev }
+
     Item { Layout.fillHeight: true }
     Item { Layout.fillHeight: true }
-    RightSlider { src: Brightness
+    RS { src: Brightness
         slider.col: Theme.colRed
         slider.handlecol: Theme.colOrange
     }
     Item { Layout.fillHeight: true }
-    RightSlider { src: Volume
+    RS { src: Volume
         slider.col: Theme.colIndigo
         slider.handlecol: Theme.colBlue
     }
