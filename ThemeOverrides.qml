@@ -30,4 +30,5 @@ QtObject { id: root
 
     // Bubble type overrides
     property var chipBblTyp  // Chips, Theme bubble
+    property var cmdBtnTyp  // Command buttons
 }

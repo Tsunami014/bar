@@ -11,14 +11,9 @@ RowLayout {
 
     component CompChip: Chip { text: src.fullval }
 
-    CmdBtn {
-        type: Theme.chipBblTyp
+    Btns.ExeBtn {
         Layout.fillHeight: true
-        radius: Theme.borderRadius*1.2
-        implicitWidth: parent.height
-        col: Theme.colIndigo
-        col2: Theme.colPurple
-        cmd: ["sh", "-c", "$EXECUTE"]
+        implicitWidth: height
     }
     ThemeButton {
         edge: Edges.Bottom
@@ -48,30 +43,12 @@ RowLayout {
 
     Item { Layout.fillWidth: true }
 
-    Lock { Layout.fillHeight: true; type: Theme.BublDark
-        text: run ? "" : ""; runcol: Theme.colPurple }
-    TogglCmdBtn { Layout.fillHeight: true; type: Theme.BublDark
-        text: run ? "󰛐" : ""; txtSize: 1.5; runcol: Theme.colOrange
-        cmd: Cmds.killIdleStart; stopcmd: Cmds.killIdleStop }
+    Btns.LockBtn { Layout.fillHeight: true }
+    Btns.IdleBtn { Layout.fillHeight: true }
 
     Item { width: Theme.barSpacing*4 }
 
-    CmdBtn { Layout.fillHeight: true
-        type: Theme.BublDark
-        text: run ? "󰆡" : "󰢆"
-        runcol: Theme.colYellow
-        cmd: Cmds.noAutoRot
-    }
-    CmdBtn { Layout.fillHeight: true
-        type: Theme.BublDark
-        text: "󰌌"
-        runcol: Theme.colBlue
-        cmd: Cmds.popupKbd
-    }
-    CmdBtn { Layout.fillHeight: true
-        type: Theme.BublDark
-        text: "󰓾"
-        runcol: Theme.colGreen
-        cmd: Cmds.touchDebug
-    }
+    Btns.RotBtn { Layout.fillHeight: true }
+    Btns.PopKbdBtn { Layout.fillHeight: true }
+    Btns.TouchDbgBtn { Layout.fillHeight: true }
 }

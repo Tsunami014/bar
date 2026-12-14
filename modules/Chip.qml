@@ -36,7 +36,7 @@ Bubble { id: root
         font.bold: true
     }
 
-    EdgePopup { id: pop
+    EdgePopup {
         rev: thisrev
         edge: root.edge
         InfoRender { col: root.col; items: root.info }

@@ -177,4 +177,5 @@ Singleton { id: root
         BublFlatDark // Inverse of above
     }
     readonly property var chipBblTyp: pick("chipBblTyp", Theme.BublFill)
+    readonly property var cmdBtnTyp: pick("cmdBtnTyp", Theme.BublDark)
 }

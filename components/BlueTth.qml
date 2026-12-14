@@ -3,13 +3,11 @@ import QtQuick
 import Quickshell
 import Quickshell.Bluetooth
 import Quickshell.Io
-import "../modules"
-import ".."
 
 Singleton { id: root
 // -- API --
     property string ico: (
-        enabled == 0? "󰂲" :
+        !enabled? "󰂲" :
         connCount == 0? "" :
         "󰂱")
 
@@ -23,7 +21,7 @@ Singleton { id: root
             conts: "Scan", centre: false, checked: scanning, pressed: toggleScan,
         },
         { type: 'sep' },
-        { type: 'custom', file: "../modules/base/BlueTthDevices.qml" },
+        { type: 'custom', file: Qt.resolvedUrl("../modules/base/BlueTthDevices.qml") },
         { type: 'sep' },
         { type: 'button', conts: "Settings", pressed: open },
     ]

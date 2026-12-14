@@ -97,19 +97,20 @@ Singleton { id: root
         if (active) refresh()
     }
 
+    readonly property var listcmd:
+        ["nmcli", "-t", "dev", "wifi", "list", "-f", "IN-USE,BSSID,SSID,MODE,CHAN,RATE,SIGNAL,BARS,SECURITY"]
     // Cached list
     Process {
         id: wifiScan
-        command: ["nmcli", "-t", "dev", "wifi", "list", "--rescan", "no"]
+        command: [...listcmd, "--rescan", "no"]
         stdout: StdioCollector {
             onStreamFinished: root.applyScan(text)
         }
     }
-
     // Forced rescan
     Process {
         id: wifiRescan
-        command: ["nmcli", "-t", "dev", "wifi", "list", "--rescan", "yes"]
+        command: [...listcmd, "--rescan", "yes"]
         stdout: StdioCollector {
             onStreamFinished: root.applyScan(text)
         }

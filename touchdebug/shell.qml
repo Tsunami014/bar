@@ -17,7 +17,8 @@ ShellRoot {
     ListModel { id: pts }   // slot, fx, fy (percent), since
 
     Timer {
-        interval: 250; running: true; repeat: true
+        interval: 250; repeat: true
+        running: root.shown && pts.count > 0
         onTriggered: root.now = Date.now()
     }
 
@@ -27,8 +28,9 @@ ShellRoot {
         return -1;
     }
 
+    readonly property var re: /TOUCH_(DOWN|MOTION|UP|CANCEL)\s+\+?[\d.]+s\s+(-?\d+) \((-?\d+)\)(?:\s+([\d.]+)\/([\d.]+))?/
     function handle(line) {
-        const m = line.match(/TOUCH_(DOWN|MOTION|UP|CANCEL)\s+\+?[\d.]+s\s+(-?\d+) \((-?\d+)\)(?:\s+([\d.]+)\/([\d.]+))?/);
+        const m = line.match(re);
         if (!m) return;
         const type = m[1], slot = parseInt(m[2]);
         const i = indexOfSlot(slot);
@@ -42,13 +44,12 @@ ShellRoot {
         if (i < 0) {
             pts.append({ slot: slot, fx: fx, fy: fy, since: Date.now() });
         } else {
-            pts.setProperty(i, "fx", fx);
-            pts.setProperty(i, "fy", fy);
+            pts.set(i, { fx: fx, fy: fy })
         }
     }
 
     Process {
-        running: true
+        running: root.shown
         command: ["stdbuf", "-oL", "libinput", "debug-events"]
         stdout: SplitParser { onRead: line => root.handle(line) }
         stderr: SplitParser { onRead: line => console.warn("libinput:", line) }
@@ -61,7 +62,7 @@ ShellRoot {
     }
 
     Variants {
-        model: Quickshell.screens
+        model: Array.from(Quickshell.screens).filter(s => s.name === root.targetName)
 
         PanelWindow {
             id: win

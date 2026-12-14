@@ -8,14 +8,10 @@ import "../../modules/base"
 ColumnLayout {
     spacing: Theme.barSpacing
 
-    CmdBtn {
+    Btns.ExeBtn {
         type: Theme.BublFill
         Layout.fillWidth: true
-        radius: Theme.borderRadius*1.2
-        implicitHeight: parent.width
-        col: Theme.colIndigo
-        col2: Theme.colPurple
-        cmd: Cmds.exe
+        implicitHeight: width
     }
     Chip { src: Clock; col: Theme.colOrange
         text: Clock.format("hh\nmm")

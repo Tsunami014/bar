@@ -18,7 +18,6 @@ Singleton { id: root
 
 // -- Public --
     property string temp: ""
-    property var topProcs: []
 
 // -- Internals --
     property real lastTotal: 0

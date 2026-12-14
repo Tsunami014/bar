@@ -1,6 +1,7 @@
 # Special components
 The only components to not follow the below information are;
 - `Cmds.qml` - A collection of convenient shell commands to avoid writing them multiple times in the layout code
+- `Btns.qml` - A collection of convenient `CmdBtn`s (some of which use commands from `Cmds.qml`)
 
 # Regular components
 Each component is the following:

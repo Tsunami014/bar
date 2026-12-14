@@ -45,7 +45,6 @@ Singleton { id: root
     FileView {
         path: Quickshell.env("HOME") + "/.cache/weather.json"
         watchChanges: true
-        blockLoading: true
         printErrors: false
         onFileChanged: reload()
         onLoadFailed: root.w = null
