@@ -5,12 +5,12 @@ import "../../components"
 import "../../modules"
 import "../../modules/top"
 
-TopZones {
+TopZones { id: root
     leftZone: [
         Btns.LockBtn { Layout.fillHeight: true },
         Btns.IdleBtn { Layout.fillHeight: true }
     ]
-    centreZone: WinTitle {}
+    centreZone: WinTitle { maxWidth: root.centreRoom }
     rightZone: [
         Btns.RotBtn { Layout.fillHeight: true },
         Btns.PopKbdBtn { Layout.fillHeight: true },

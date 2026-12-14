@@ -76,7 +76,7 @@ Singleton { id: root
             if (fields[0] == "*") {
                 info = [
                     { type: 'double',
-                        left: fields[1], right: "Ch " + fields[4],
+                        left: fields[2], right: "Ch " + fields[4],
                         rightbold: false,
                     }, { type: 'hr',
                     }, { type: 'double',
@@ -98,7 +98,7 @@ Singleton { id: root
     }
 
     readonly property var listcmd:
-        ["nmcli", "-t", "dev", "wifi", "list", "-f", "IN-USE,BSSID,SSID,MODE,CHAN,RATE,SIGNAL,BARS,SECURITY"]
+        ["nmcli", "-t", "-f", "IN-USE,BSSID,SSID,MODE,CHAN,RATE,SIGNAL,BARS,SECURITY", "dev", "wifi", "list"]
     // Cached list
     Process {
         id: wifiScan

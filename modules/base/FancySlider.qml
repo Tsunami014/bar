@@ -1,20 +1,24 @@
 import QtQuick
-import QtQuick.Controls
-import Quickshell.Io
 import "../.."
 
-Slider {
-    id: slider
+Item { id: root
     property color col: "#FFF"
     property color fillcol: col
     property color handlecol: col
 
-    property bool ready: false
-    property Process change: null
+    property int orientation: Qt.Horizontal
+    property real from: 0
+    property real to: 100
+    property real value: 0
+    readonly property real position: to > from
+        ? Math.max(0, Math.min(1, (value - from) / (to - from))) : 0
 
-    property string text: ""
-    property int _rawval: Math.round(slider.value)
-    property int val: Math.max(0, Math.min(100, _rawval))
+    property bool ready: false  // when it flips true, the value is flashed
+    property string text: ""  // shown in the handle (when not showing the value)
+    readonly property int val: Math.round(Math.max(0, Math.min(100, value)))
+
+    property bool overrideOnDrag: false
+    signal dragged(real nval)   // real, so a drag to 100 isn't truncated to 99
 
     readonly property bool horiz: orientation === Qt.Horizontal
     property int radius: (horiz ? height : width) * Theme.capsuleRound
@@ -25,81 +29,66 @@ Slider {
     property int changeShowTime: 750
     readonly property bool showValue: handleHovered || dragging || recentlyChanged
 
-    signal dragged(int nval)
-    property bool overrideOnDrag: false
-
     function flashValue() {
         recentlyChanged = true
         changeTimer.restart()
     }
-    onValChanged: {
-        if (!ready) return
-        flashValue()
-    }
+    onValChanged: if (ready) flashValue()
     onReadyChanged: if (ready) flashValue()
     Component.onCompleted: if (ready) flashValue()
     Timer {
         id: changeTimer
-        interval: slider.changeShowTime
-        onTriggered: slider.recentlyChanged = false
+        interval: root.changeShowTime
+        onTriggered: root.recentlyChanged = false
     }
 
-    from: 0
-    to: 100
+    implicitWidth: Math.max(bg.implicitWidth, hnd.implicitWidth)
+    implicitHeight: Math.max(bg.implicitHeight, hnd.implicitHeight)
 
-    background: Bubble {
-        id: bg
+    readonly property real handleSize: horiz ? height : width
+    readonly property real travel: Math.max(1, (horiz ? width : height) - handleSize)
+
+    Bubble { id: bg
+        anchors.fill: parent
         type: Theme.BublDarkBordr
-        col: slider.fillcol
-        radius: slider.radius
+        col: root.fillcol
+        radius: root.radius
 
-        Item {
-            // Fill reaches the handle's centre, so it lines up across the whole travel
-            width: slider.horiz
-                ? slider.handle.width / 2 + (bg.width - slider.handle.width) * slider.position
-                : bg.width
-            height: slider.horiz
-                ? bg.height
-                : slider.handle.height / 2 + (bg.height - slider.handle.height) * slider.position
-            anchors.left: slider.horiz ? parent.left : undefined
-            anchors.top: slider.horiz ? undefined : parent.top
-            property int displacement: parent.height - height + Theme.bubbleShadow
-            anchors.topMargin: displacement
+        Item { id: clipper
+            readonly property real len: root.handleSize / 2 + root.travel * root.position
+            width: root.horiz ? len : bg.width
+            height: root.horiz ? bg.height : len
+            // Vertical fills grow upwards, and also cover the hard shadow below the track
+            y: root.horiz ? 0 : bg.height - len + Theme.bubbleShadow
             clip: true
-            // Filled portion
             Bubble {
                 width: bg.width
                 height: bg.height
-                anchors.left: slider.horiz ? parent.left : undefined
-                anchors.top: slider.horiz ? undefined : parent.top
-                anchors.topMargin: -parent.displacement
+                y: -clipper.y  // keep the fill still while the clip window moves
                 type: Theme.BublFill
-                col: slider.fillcol
+                col: root.fillcol
                 radius: bg.radius
             }
         }
     }
 
-    handle: Bubble { id: hnd
-        width: slider.horiz ? parent.height : parent.width
-        radius: slider.radius
+    Bubble { id: hnd
+        width: root.handleSize
         height: width
-        // Handle travels the full track: start edge at 0, end edge at 100
-        anchors.left: slider.horiz ? parent.left : undefined
-        anchors.bottom: slider.horiz ? undefined : parent.bottom
-        anchors.leftMargin: slider.horiz ? (parent.width - width) * slider.position : 0
-        anchors.bottomMargin: slider.horiz ? 0 : (parent.height - height) * slider.position
+        radius: root.radius
+        x: root.horiz ? root.travel * root.position : 0
+        y: root.horiz ? 0 : root.travel * (1 - root.position)
         type: Theme.BublFill
-        col: slider.handlecol
+        col: root.handlecol
         padAmnt: 0
         shadowAmnt: 0.5
         HoverHandler {
             blocking: false
             acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad | PointerDevice.Stylus
-            onHoveredChanged: slider.handleHovered = hovered
+            onHoveredChanged: root.handleHovered = hovered
         }
         item: Text {
-            text: slider.text
+            text: root.text
             anchors.centerIn: parent
             horizontalAlignment: Text.AlignHCenter
             color: hnd.fg
@@ -108,38 +97,29 @@ Slider {
             font.bold: true
         }
     }
-    // Custom drag handler
-    MouseArea {
-        id: dragArea
+
+    MouseArea { id: dragArea
         anchors.fill: parent
         preventStealing: true
         cursorShape: Qt.OpenHandCursor
-        property real grabOffset: 0
+        property real grabOffset: 0  // where on the handle it was grabbed
 
-        // handle centre sits hh/2 .. length-hh/2
-        readonly property real hh: slider.horiz ? slider.handle.width : slider.handle.height
-        readonly property real length: slider.horiz ? slider.width : slider.height
-        readonly property real travel: Math.max(1, length - hh)
-
-        function along(mouse) { return slider.horiz ? mouse.x : slider.height - mouse.y }
+        // distance along the bar, measured from the start (left, or bottom)
+        function along(m) { return root.horiz ? m.x : root.height - m.y }
 
         function apply(c) {
-            const pos = Math.max(0, Math.min(1, (c - grabOffset - hh / 2) / travel))
-            const nval = slider.from + pos * (slider.to - slider.from)
-            if (overrideOnDrag) slider.value = nval
-            slider.dragged(nval)
-            slider.moved()
+            const pos = Math.max(0, Math.min(1, (c - grabOffset - root.handleSize / 2) / root.travel))
+            const nval = root.from + pos * (root.to - root.from)
+            if (root.overrideOnDrag) root.value = nval
+            root.dragged(nval)
         }
-        onPressed: mouse => {
-            const h = slider.handle
-            const c = along(mouse)
-            const start = slider.horiz ? h.x : h.y
-            const onHandle = slider.horiz
-                ? mouse.x >= start && mouse.x <= start + h.width
-                : mouse.y >= start && mouse.y <= start + h.height
-            grabOffset = onHandle ? c - (hh / 2 + slider.position * travel) : 0
+        onPressed: m => {
+            const c = along(m)
+            const centre = root.handleSize / 2 + root.position * root.travel
+            const onHandle = Math.abs(c - centre) <= root.handleSize / 2
+            grabOffset = onHandle ? c - centre : 0  // grab the handle where it is; else jump to the click
             if (!onHandle) apply(c)
         }
-        onPositionChanged: mouse => { if (pressed) apply(along(mouse)) }
+        onPositionChanged: m => apply(along(m))
     }
 }

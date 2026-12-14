@@ -6,10 +6,13 @@ import "../.."
 
 EdgePopup {
     id: pop
+    required property var item  // the SystemTray item this menu belongs to
+    property color col
+
     ColumnLayout {
         Text {
-            text: modelData.title || modelData.tooltipTitle
-            color: b.col
+            text: pop.item.title || pop.item.tooltipTitle
+            color: pop.col
             font.family: Theme.fontFamily
             font.pixelSize: Theme.fontSize*1.2
             font.bold: true
@@ -84,6 +87,6 @@ EdgePopup {
 
     QsMenuOpener {
         id: menuItems
-        menu: modelData.menu
+        menu: pop.item.menu
     }
 }

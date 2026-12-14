@@ -10,7 +10,7 @@ import "../../modules/top"
 TopZones { id: root
     property Reveal rev
     leftZone: WinTitle {
-        mxlen: 50
+        maxWidth: root.leftRoom
         font.pixelSize: Theme.fontSize*1.2
         font.family: Theme.monoFontFamily
     }

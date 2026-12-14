@@ -1,8 +1,11 @@
+import QtQuick
+import QtQuick.Layouts
 import qs // For Niri
 
 Txt {
-    property string title: Niri.focusedWindow?.title ?? ""
-    property int mxlen: 55
-    text: title.length > mxlen ? title.substring(0, mxlen) + "…" : title
+    property real maxWidth: 1e6  // pass the room the layout gives it (TopZones.leftRoom / centreRoom)
+    text: Niri.focusedWindow?.title ?? ""
+    elide: Text.ElideRight
+    Layout.maximumWidth: maxWidth
     font.bold: false
 }

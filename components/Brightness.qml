@@ -36,24 +36,49 @@ Singleton { id: root
 
 
 // -- Public --
-    function refresh() { reader.running = true }
+    function refresh() { if (dir) curFile.reload() }
 
 
 // -- Internals --
-    Process {
-        id: reader
-        command: ["brightnessctl", "-m"]            // name,class,cur,pct%,max
-        stdout: SplitParser { onRead: data => {
-            const v = parseInt((data.split(",")[3] ?? "").replace("%", ""))
-            root.value = isNaN(v) ? 100 : v
-            root.ready = true
-        }}
+    property string dir: ""  // /sys/class/backlight/<device>, found once
+    property int cur: -1
+    property int max: 0
+
+    function update() {
+        if (max <= 0 || cur < 0) return
+        if (writer.running || pending >= 0) return  // don't fight a write in flight
+        value = Math.round(100 * cur / max)
+        ready = true
     }
-    Component.onCompleted: refresh()
+
+    // Find the device once
+    Process {
+        running: true
+        command: ["sh", "-c", `
+            for d in /sys/class/backlight/*; do
+                [ -r "$d/brightness" ] && { echo "$d"; break; }
+            done 2>/dev/null`]
+        stdout: SplitParser { onRead: d => root.dir = d.trim() }
+    }
+    // Read in-process, no fork. max_brightness never changes, so it is read once
+    FileView {
+        id: maxFile
+        path: root.dir ? root.dir + "/max_brightness" : ""
+        onLoaded: { root.max = parseInt(text()); root.update() }
+    }
+    FileView {
+        id: curFile
+        path: root.dir ? root.dir + "/brightness" : ""
+        onLoaded: { root.cur = parseInt(text()); root.update() }
+    }
 
     property int pending: -1
     Process { id: writer
-        onRunningChanged: if (!running && root.pending >= 0) root.flush()
+        onRunningChanged: {
+            if (running) return
+            if (root.pending >= 0) root.flush()
+            else root.refresh()
+        }
     }
     function flush() {
         writer.command = ["brightnessctl", "set", root.pending + "%"]

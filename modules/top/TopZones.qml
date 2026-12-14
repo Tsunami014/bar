@@ -13,6 +13,18 @@ Rectangle {
     property alias leftFill: fillL.data
     property alias rightFill: fillR.data
 
+    readonly property real fillLKeep: fillL.implicitWidth > 0
+        ? fillL.implicitWidth + fillL.anchors.leftMargin + fillL.anchors.rightMargin : 0
+    readonly property real fillRKeep: fillR.implicitWidth > 0
+        ? fillR.implicitWidth + fillR.anchors.leftMargin + fillR.anchors.rightMargin : 0
+
+    readonly property real leftRoom: Math.max(0,
+        tcentre.x - tleft.x - fillLKeep - Theme.barSpacing)
+    readonly property real centreRoom: Math.max(0, 2 * Math.min(
+        width/2 + tcentre.anchors.horizontalCenterOffset - (tleft.x + tleft.width + fillLKeep),
+        tright.x - fillRKeep - (width/2 + tcentre.anchors.horizontalCenterOffset)
+    ) - Theme.barSpacing*2)
+
     RowLayout { id: tleft
         anchors {
             left: parent.left; leftMargin: Theme.barSpacing

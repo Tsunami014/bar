@@ -61,7 +61,7 @@ GridLayout { id: root
                 id: menuLoader
                 anchors.fill: parent
                 active: modelData.hasMenu && midrev.expand
-                sourceComponent: TrayPop { edge: root.edge; rev: midrev }
+                sourceComponent: TrayPop { item: modelData; col: b.col; edge: root.edge; rev: midrev }
             }
         }
     }
