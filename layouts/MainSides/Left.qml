@@ -7,26 +7,27 @@ import "../../modules/base"
 
 ColumnLayout {
     spacing: Theme.barSpacing
+    property string grpref: "left-"
 
     Btns.ExeBtn {
         type: Theme.BublFill
         Layout.fillWidth: true
         implicitHeight: width
     }
-    Chip { src: Clock; col: Theme.colOrange
+    component ChipA: Chip { group: grpref+"a" }
+    ChipA { src: Clock; col: Theme.colOrange
         text: Clock.format("hh\nmm")
     }
-    Chip { src: Wifi; col: Theme.colPurple }
-    Chip { src: BlueTth; col: Theme.colIndigo }
+    ChipA { src: Wifi; col: Theme.colPurple }
+    ChipA { src: BlueTth; col: Theme.colIndigo }
 
     Item { Layout.fillHeight: true }
-
     Tray {}
-
     Item { Layout.fillHeight: true }
 
+    component ChipB: Chip { group: grpref+"b" }
     Workspaces {}
-    Chip { src: Battery }
+    ChipB { src: Battery }
     ThemeButton {
         Layout.fillWidth: true
     }
