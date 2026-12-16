@@ -10,6 +10,7 @@ PopupWindow { id: root
     property int rx: 0
     property int ry: 0
     property bool show: false // Set by whoever uses it, instead of visible
+    property real fade: 1
 
     // A visible popup isn't re-placed when only its anchor point moves, so when
     // px/py change it is closed and reopened once they have stopped changing.
@@ -32,5 +33,5 @@ PopupWindow { id: root
     color: Theme.colTransparent
     mask: Region {} // Pass-through
 
-    Corner { anchors.fill: parent; rx: root.rx; ry: root.ry }
+    Corner { anchors.fill: parent; rx: root.rx; ry: root.ry; opacity: root.fade }
 }

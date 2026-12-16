@@ -58,7 +58,7 @@ Bubble { id: wrect
                 col: wrect.colourForId(model.index-2, model.isActive ? 1.1 : 1.2)
 
                 Behavior on Layout.preferredWidth {
-                    NumberAnimation { duration: 120; easing.type: Easing.OutCubic }
+                    NumberAnimation { duration: Theme.animMs; easing.type: Easing.OutCubic }
                 }
 
                 Hit { onPressed: Niri.focusWorkspaceById(model.id) }

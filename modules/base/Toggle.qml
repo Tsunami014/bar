@@ -37,7 +37,7 @@ Item {
             anchors.verticalCenter: parent.verticalCenter
 
             x: root.checked ? track.width - width - inset : inset
-            Behavior on x { NumberAnimation { duration: 120; easing.type: Easing.OutCubic } }
+            Behavior on x { NumberAnimation { duration: Theme.animMs; easing.type: Easing.OutCubic } }
         }
     }
 

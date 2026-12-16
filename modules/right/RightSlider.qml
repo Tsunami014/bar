@@ -25,12 +25,17 @@ Item { id: root
         implicitWidth: Theme.align(Theme.fontSize*2 + Theme.barPadding + Theme.barBorder)
         implicitHeight: Theme.align(root.sliderH)
         color: Theme.colTransparent
-        visible: root.rev?.expand ?? false
+        property real reveal: root.rev?.expand ? 1 : 0
+        Behavior on reveal { NumberAnimation { duration: Theme.animMs; easing.type: Easing.OutCubic } }
+        visible: reveal > 0
 
         Hover { rev: root.rev; on: hovering || fslider.dragging }
+        Item { id: frame; anchors.fill: parent }
 
         Rectangle { id: body
-            anchors.fill: parent
+            width: parent.width
+            height: parent.height
+            x: (1 - pop.reveal) * width
             color: Theme.colBg
             topLeftRadius: Theme.barRound*2
             bottomLeftRadius: Theme.barRound*2
@@ -56,12 +61,12 @@ Item { id: root
             }
         }
 
-        CornerPop { at: body; show: pop.visible
-            px: body.width; py: Theme.barBorder
+        CornerPop { at: frame; show: pop.visible; fade: pop.reveal
+            px: frame.width; py: Theme.barBorder
             grav: Edges.Left | Edges.Top
             rx: 1; ry: 1 }
-        CornerPop { at: body; show: pop.visible
-            px: body.width; py: body.height - Theme.barBorder
+        CornerPop { at: frame; show: pop.visible; fade: pop.reveal
+            px: frame.width; py: frame.height - Theme.barBorder
             grav: Edges.Left | Edges.Bottom
             rx: 1 }
     }

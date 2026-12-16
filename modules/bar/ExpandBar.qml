@@ -21,6 +21,9 @@ Bar { id: root
     property real expandedThickness: 0  // > 0: grow mode, the bar grows to this while open
     property real growPadding: 0        // grow mode: space around the content, across the bar
 
+    overhang: grows ? expandedThickness - thickness : 0
+    Behavior on thickness { NumberAnimation { duration: Theme.animMs; easing.type: Easing.OutCubic } }
+
     readonly property bool grows: expandedThickness > 0
 
     thickness: grows && rev.expand ? expandedThickness : collapsedThickness
@@ -30,6 +33,7 @@ Bar { id: root
 
     Rectangle { id: strip
         color: Theme.colBg
+        clip: root.grows
         implicitWidth: root.thickness
         implicitHeight: root.thickness
         anchors {
@@ -42,15 +46,12 @@ Bar { id: root
         Hit { rev: root.rev; cursorShape: undefined }
 
         Loader {
-            active: !root.grows || root.rev.expand
+            active: !root.grows || root.rev.expand || root.thickness > root.collapsedThickness
             sourceComponent: root.expanded
-            anchors {
-                fill: parent
-                leftMargin: root.vertical ? root.growPadding : 0
-                rightMargin: root.vertical ? root.growPadding : 0
-                topMargin: root.vertical ? 0 : root.growPadding
-                bottomMargin: root.vertical ? 0 : root.growPadding
-            }
+            width: root.grows && root.vertical ? root.expandedThickness - root.growPadding*2 : parent.width
+            height: root.grows && !root.vertical ? root.expandedThickness - root.growPadding*2 : parent.height
+            x: !root.vertical ? 0 : root.edge === Edges.Left ? parent.width - width - root.growPadding : root.growPadding
+            y: root.vertical ? 0 : root.edge === Edges.Top ? parent.height - height - root.growPadding : root.growPadding
         }
     }
 }

@@ -59,9 +59,9 @@ Scope { id: root
             width: parent.width - x
             height: open ? parent.height - root.gap*2 : Theme.snap(parent.height/3)
 
-            Behavior on x { NumberAnimation { duration: 180; easing.type: Easing.OutCubic } }
-            Behavior on y { NumberAnimation { duration: 180; easing.type: Easing.OutCubic } }
-            Behavior on height { NumberAnimation { duration: 180; easing.type: Easing.OutCubic } }
+            Behavior on x { NumberAnimation { duration: Theme.animMs; easing.type: Easing.OutCubic } }
+            Behavior on y { NumberAnimation { duration: Theme.animMs; easing.type: Easing.OutCubic } }
+            Behavior on height { NumberAnimation { duration: Theme.animMs; easing.type: Easing.OutCubic } }
 
             Hit { rev: rightRev; cursorShape: undefined }
 
@@ -78,7 +78,7 @@ Scope { id: root
                     height: rightBar.height - root.gap*2 - Theme.barRound
                     enabled: zone.open
                     opacity: zone.open ? 1 : 0
-                    Behavior on opacity { NumberAnimation { duration: 120 } }
+                    Behavior on opacity { NumberAnimation { duration: Theme.animMs } }
                 }
             }
         }

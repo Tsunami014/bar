@@ -162,6 +162,7 @@ Singleton { id: root
 
     // Misc
     property bool expandLock: false
+    readonly property int animMs: 120
     readonly property double capsuleRound: Math.min(0.5, Math.max(0.01, pick("capsuleRound", 0.45))) // >0 and <=0.5
     readonly property real lighten: pal.lighten
 

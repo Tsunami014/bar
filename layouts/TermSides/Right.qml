@@ -3,19 +3,22 @@ import QtQuick.Layouts
 import "../.."
 import "../../components"
 import "../../modules"
+import "../../modules/mouse"
 
 ColumnLayout { id: root
     spacing: Theme.barSpacing
+    property Reveal rev
+    component Slidr: SrcSlider { live: root.rev.expand }
 
-    SrcSlider { src: Brightness
+    Slidr { src: Brightness
         col: Theme.colRed
         handlecol: Theme.colOrange
     }
-    SrcSlider { src: Clock
+    Slidr { src: Clock
         col: Theme.colGreen
         handlecol: Theme.colYellow
     }
-    SrcSlider { src: Volume
+    Slidr { src: Volume
         col: Theme.colIndigo
         handlecol: Theme.colBlue
     }

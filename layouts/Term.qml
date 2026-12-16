@@ -39,6 +39,7 @@ Scope {
             expandedThickness: Theme.align(Theme.fontSize*2 + Theme.barPadding*2)
             growPadding: Theme.snap(Theme.barPadding/2)
             expanded: Right {
+                rev: rightBar.rev
                 anchors.fill: parent
                 anchors.topMargin: Theme.barPadding
                 anchors.bottomMargin: Theme.barPadding

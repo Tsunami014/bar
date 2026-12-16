@@ -6,7 +6,7 @@ Rectangle { id: root
     // Everything marked CHNG is theme-dependent
 
     property color col: "#FFF"
-    Behavior on col { ColorAnimation { duration: 120 } }
+    Behavior on col { ColorAnimation { duration: Theme.animMs } }
 
     property color col2: col
     property int gradOrient: Gradient.Vertical
