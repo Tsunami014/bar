@@ -27,7 +27,9 @@ Bubble { id: root
     }
 
     readonly property int optionHeight: Math.round(Theme.fontSize * 1.8 * popTxtSize)
-    readonly property int popPad: 5
+    readonly property int popPad: Theme.barBorder + 3  // border, then a small gap
+    readonly property real popRadius: Math.min(Theme.borderRadius, optionHeight/2 + popPad)
+    readonly property real optRadius: Math.max(Theme.smallRadius, popRadius - popPad)
     readonly property int popHeight: hits.height + popPad * 2
 
     property int edge: Edges.Left
@@ -155,7 +157,7 @@ Bubble { id: root
 
             Rectangle {
                 anchors.fill: parent
-                radius: Theme.borderRadius
+                radius: root.popRadius
                 color: Theme.colBg
                 border.color: Theme.colBorder
                 border.width: Theme.barBorder
@@ -171,17 +173,16 @@ Bubble { id: root
                             id: opt
                             required property int index
                             readonly property bool hovered: root.hoverIndex === index
+                            readonly property bool selected: Theme.paletteIndex === index
                             readonly property color optCol: Theme.palettes[index].button
 
                             Layout.fillWidth: true
                             Layout.preferredHeight: root.optionHeight
                             implicitWidth: label.implicitWidth + 16
-                            radius: Theme.borderRadius
-                            // color: hovered ? Qt.rgba(optCol.r, optCol.g, optCol.b, 0.3) : "transparent"
-                            color: hovered ? optCol : "transparent"
-                            border.width: hovered ? Theme.borderWidth : 0
-                            // border.color: optCol
-                            border.color: Qt.darker(optCol, Theme.lighten*2)
+                            radius: root.optRadius
+                            color: hovered ? optCol : selected ? Qt.rgba(optCol.r, optCol.g, optCol.b, 0.25) : "transparent"
+                            border.width: hovered || selected ? Theme.borderWidth : 0
+                            border.color: hovered ? Qt.darker(optCol, Theme.lighten*2) : optCol
 
                             Text {
                                 id: label

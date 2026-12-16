@@ -49,12 +49,11 @@ Singleton { id: root
         }
     }
 
-    readonly property bool scanning: !!(enabled && Bluetooth.defaultAdapter && Bluetooth.defaultAdapter.discovering)
+    readonly property bool scanning: scanProc.running
     function toggleScan() {
-        if (enabled && Bluetooth.defaultAdapter) {
-            Bluetooth.defaultAdapter.discovering = !Bluetooth.defaultAdapter.discovering
-        }
+        if (enabled) scanProc.running = !scanProc.running
     }
+    onEnabledChanged: if (!enabled) scanProc.running = false
 
 
 // -- Internals --
@@ -66,5 +65,9 @@ Singleton { id: root
             if (Bluetooth.defaultAdapter)
                 Bluetooth.defaultAdapter.enabled = true
         }
+    }
+    Process {
+        id: scanProc
+        command: ["bluetoothctl", "--timeout", "30", "scan", "on"]
     }
 }

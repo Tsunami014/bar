@@ -35,6 +35,7 @@ PanelWindow { id: root
 
     // An invisible window that only reserves the space
     LazyLoader {
+        reloadableId: "reserver" // Makes it not have a heart attack when reloading
         active: root.reserve
         PanelWindow {
             anchors {

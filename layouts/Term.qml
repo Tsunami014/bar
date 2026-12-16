@@ -33,14 +33,13 @@ Scope {
     }
     ExpandBar { id: topBar
         edge: Edges.Top
+        rev.force: 1 // Start open
         expandedThickness: Theme.align(Theme.fontSize*2.5 + Theme.barPadding*2)
         growPadding: Theme.snap(Theme.barPadding/2)
         expanded: Top {
             anchors.fill: parent
-            insetStart: leftBar.thickness
-            anchors.leftMargin: insetStart
-            insetEnd: rightBar.thickness
-            anchors.rightMargin: insetEnd
+            anchors.leftMargin: Theme.barSpacing + leftBar.thickness
+            anchors.rightMargin: Theme.barSpacing + rightBar.thickness
             rev: topBar.rev
         }
     }

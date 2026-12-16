@@ -7,13 +7,18 @@ import "../../modules"
 import "../../modules/mouse"
 import "../../modules/top"
 
-TopZones { id: root
+RowLayout { id: root
+    spacing: Theme.barSpacing
     property Reveal rev
-    leftZone: WinTitle {
-        maxWidth: root.leftRoom
+
+    WinTitle {
+        Layout.fillWidth: true
+        Layout.preferredWidth: 0
         font.pixelSize: Theme.fontSize*1.2
         font.family: Theme.monoFontFamily
     }
-    centreZone: Tray { edge: Edges.Top; rev: root.rev; group: "top-tray" }
-    rightZone: Workspaces { edge: Edges.Top }
+    Tray { edge: Edges.Top; rev: root.rev }
+    Item { Layout.preferredWidth: Theme.barSpacing*4 }
+    Workspaces { edge: Edges.Top }
+    HackLine { Layout.preferredWidth: 0 }
 }
