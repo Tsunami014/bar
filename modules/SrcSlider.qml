@@ -5,6 +5,7 @@ import "base"
 
 FancySlider { id: root
     property var src
+    property bool live: true
 
     orientation: Qt.Vertical
     Layout.alignment: Qt.AlignHCenter
@@ -20,7 +21,7 @@ FancySlider { id: root
     Timer {
         interval: 300
         repeat: true
-        running: !!root.src?.refresh && root.ready && !root.dragging
+        running: root.live && !!root.src?.refresh && root.ready && !root.dragging
         onTriggered: root.src.refresh()
     }
 }

@@ -8,15 +8,15 @@ Singleton { id: root
     property string ico: ""
 
     property var info: [
+        { type: 'double', left: "Free (/)", right: free },
+        { type: 'hr' },
         { type: 'double', left: "", right: "Used / Total" },
         { type: 'sep' },
         ...mounts,
-        { type: 'hr' },
-        { type: 'double', left: "Free (/)", right: free },
     ]
 
     property int value: 0
-    property string fullval: `${free} (${ready ? value : "-"}%)`
+    property string fullval: `${ready ? value : "-"}%`
     property bool ready: false
 
 

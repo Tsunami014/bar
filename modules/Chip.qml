@@ -42,11 +42,12 @@ Bubble { id: root
         InfoRender { col: root.col; items: root.info }
     }
 
-    Hit {
+    Hit { id: ht
         rev: thisrev
         cursorShape: root.click !== null ? Qt.PointingHandCursor : undefined
         onPressed: touch => { if (!touch && root.click) root.click() }
     }
+    property alias hovering: ht.hovering
     property Reveal rev: null
     Reveal { id: thisrev
         link: root.rev

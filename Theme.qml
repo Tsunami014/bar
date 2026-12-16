@@ -171,7 +171,7 @@ Singleton { id: root
         BublFill, // Colour inside with cream inside border
         BublOutline, // Slightly less dark inside with brighter colour border
         BublDark, // Dark inside with colour border
-        BublDarkBordr, // Dark inside with colour border
+        BublDarkBordr, // Dark inside with colour border and cream
         BublBorder, // Light inside with colour border
         BublFlat, // Just plain colour
         BublFlatDark // Inverse of above

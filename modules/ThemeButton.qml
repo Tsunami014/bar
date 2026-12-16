@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Layouts
 import QtQuick.Window
 import Quickshell
+import Quickshell.Wayland
 import ".."
 import "base"
 
@@ -9,6 +10,7 @@ Bubble { id: root
     col: Theme.colPalette
     type: Theme.chipBblTyp
 
+    property bool ico: false // Icon (False) or label (True)
     property double txtSize: 0.6
     property double popTxtSize: 0.8
     readonly property int popFontSize: Math.round(Theme.fontSize * popTxtSize)
@@ -17,7 +19,7 @@ Bubble { id: root
         anchors.centerIn: parent
         horizontalAlignment: Text.AlignHCenter
 
-        text: Theme.paletteName
+        text: root.ico? "󰏘" : Theme.paletteName
         color: root.fg
         font.family: Theme.fontFamily
         font.pixelSize: Math.round(Theme.fontSize * root.txtSize)

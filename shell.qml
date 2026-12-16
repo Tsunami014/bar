@@ -38,4 +38,5 @@ ShellRoot { id: root
 
     Slot { name: "main"; Main {} }
     Slot { name: "term"; Term {} }
+    Slot { name: "float"; Float {} }
 }

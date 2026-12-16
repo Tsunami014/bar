@@ -9,7 +9,10 @@ RowLayout {
     spacing: Theme.barSpacing
     property string grpref: "bot-"
 
-    component CompChip: Chip { text: src.fullval }
+    component CompChip: Chip {
+        text: src.fullval
+        edge: Edges.Bottom
+    }
 
     Btns.ExeBtn {
         Layout.fillHeight: true
@@ -22,24 +25,24 @@ RowLayout {
         popTxtSize: 1
     }
     component ChipA: CompChip { group: grpref+"a" }
-    ChipA { src: Battery; edge: Edges.Bottom }
-    ChipA { src: Weather; edge: Edges.Bottom; col: Theme.colRed }
+    ChipA { src: Battery }
+    ChipA { src: Weather; col: Theme.colRed }
 
     Item { Layout.fillWidth: true }
 
     component ChipB: CompChip { group: grpref+"b" }
-    ChipB { src: Clock; edge: Edges.Bottom; col: Theme.colOrange
+    ChipB { src: Clock; col: Theme.colOrange
         text: Clock.format("hh:mm AP"); ico: ""
     }
-    ChipB { src: Wifi; edge: Edges.Bottom; col: Theme.colYellow }
-    ChipB { src: BlueTth; edge: Edges.Bottom; col: Theme.colGreen }
+    ChipB { src: Wifi; col: Theme.colYellow }
+    ChipB { src: BlueTth; col: Theme.colGreen }
 
     Item { Layout.fillWidth: true }
 
     component ChipC: CompChip { group: grpref+"c" }
-    ChipC { src: Cpu; edge: Edges.Bottom; col: Theme.colBlue }
-    ChipC { src: Memory; edge: Edges.Bottom; col: Theme.colIndigo }
-    ChipC { src: Disk; edge: Edges.Bottom; col: Theme.colPurple }
+    ChipC { src: Cpu; col: Theme.colBlue }
+    ChipC { src: Memory; col: Theme.colIndigo }
+    ChipC { src: Disk; col: Theme.colPurple }
 
     Item { Layout.fillWidth: true }
 

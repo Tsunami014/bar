@@ -7,6 +7,7 @@ import "../modules/bar"
 Scope {
     ExpandBar { id: rightBar
         edge: Edges.Right
+        yields: true
         expanded: Right { rev: rightBar.rev }
     }
     SolidBar { id: leftBar

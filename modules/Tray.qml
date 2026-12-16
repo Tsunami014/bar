@@ -23,6 +23,8 @@ GridLayout { id: root
     Layout.alignment: horizontal ? Qt.AlignVCenter : Qt.AlignHCenter
 
     property var type: Theme.BublOutline
+    property real itemPad: 1
+    property real attachPad: Theme.barPadding
 
     Repeater {
         model: SystemTray.items
@@ -34,6 +36,7 @@ GridLayout { id: root
             Layout.preferredWidth: root.horizontal ? height : -1  // square, -1 = use the default
             Layout.alignment: root.horizontal ? Qt.AlignVCenter : Qt.AlignHCenter
             type: root.type
+            padAmnt: root.itemPad
             col: modelData.status == Status.NeedsAttention ? Theme.colTertiary :
                 modelData.status == Status.Active ? Theme.colPrimary : Theme.colSecondary
             item: Image {
@@ -61,7 +64,7 @@ GridLayout { id: root
                 id: menuLoader
                 anchors.fill: parent
                 active: modelData.hasMenu && midrev.expand
-                sourceComponent: TrayPop { item: modelData; col: b.col; edge: root.edge; rev: midrev }
+                sourceComponent: TrayPop { item: modelData; col: b.col; edge: root.edge; rev: midrev; attachPad: root.attachPad }
             }
         }
     }

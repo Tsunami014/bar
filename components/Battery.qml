@@ -32,11 +32,9 @@ Singleton { id: root
           "󰁹")
 
     property color col: charging ? (
-        value <= 10 ? Theme.colRed :
-        value <= 20 ? Theme.colOrange :
-        value <= 35 ? Theme.colYellow :
-        value <= 50 ? Theme.colIndigo :
-        value <= 60 ? Theme.colPurple :
+        value <= 13 ? Theme.colRed :
+        value <= 35 ? Theme.colOrange :
+        value <= 50 ? Theme.colYellow :
         Theme.colGreen
     ) : (
         value <= 15 ? Theme.colRed :
