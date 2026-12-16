@@ -4,8 +4,8 @@ import "../.."
 
 Rectangle {
     color: Theme.colTransparent
-    property real insetLeft: 0
-    property real insetRight: 0
+    property real insetStart: 0
+    property real insetEnd: 0
 
     property alias leftZone: tleft.data
     property alias centreZone: tcentre.data
@@ -35,7 +35,7 @@ Rectangle {
     RowLayout { id: tcentre
         anchors.verticalCenter: parent.verticalCenter
         anchors.horizontalCenter: parent.horizontalCenter
-        anchors.horizontalCenterOffset: Theme.snap((insetLeft - insetRight) / -2)
+        anchors.horizontalCenterOffset: Theme.snap((insetStart - insetEnd) / -2)
         height: parent.height - 6
         spacing: Theme.barSpacing*2
     }

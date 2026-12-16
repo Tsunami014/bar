@@ -42,7 +42,6 @@ Scope { id: root
     }
 
     Reveal { id: rightRev }
-
     Bar { id: rightBar
         edge: Edges.Right
         thickness: root.peek

@@ -15,11 +15,21 @@ Scope {
         capsuleRound: 0.1
     }
 
-    SolidBar { id: bottomBar
-        edge: Edges.Bottom
-        thickness: Theme.align(Theme.fontSize*2 + Theme.barPadding*2)
-        endPadding: Theme.barBaseSze
-        Bottom { anchors.fill: parent }
+    SolidBar { id: leftBar
+        edge: Edges.Left
+        insetStart: topBar.thickness
+        insetEnd: bottomBar.thickness
+    }
+    ExpandBar { id: rightBar
+        edge: Edges.Right
+        expandedThickness: Theme.align(Theme.fontSize*2 + Theme.barPadding*2)
+        growPadding: Theme.snap(Theme.barPadding/2)
+        expanded: Right {
+            rev: rightBar.rev
+            anchors.fill: parent
+            anchors.topMargin: Theme.barPadding
+            anchors.bottomMargin: Theme.barPadding
+        }
     }
     ExpandBar { id: topBar
         edge: Edges.Top
@@ -27,25 +37,19 @@ Scope {
         growPadding: Theme.snap(Theme.barPadding/2)
         expanded: Top {
             anchors.fill: parent
-            anchors.leftMargin: Theme.barBaseSze*1.5
-            anchors.rightMargin: Theme.barBaseSze*1.5
+            insetStart: leftBar.thickness
+            anchors.leftMargin: insetStart
+            insetEnd: rightBar.thickness
+            anchors.rightMargin: insetEnd
             rev: topBar.rev
         }
     }
-    After { windows: [bottomBar, topBar]; Scope {
-        SolidBar { id: leftBar; edge: Edges.Left }
-        ExpandBar { id: rightBar
-            edge: Edges.Right
-            expandedThickness: Theme.align(Theme.fontSize*2 + Theme.barPadding*2)
-            growPadding: Theme.snap(Theme.barPadding/2)
-            expanded: Right {
-                rev: rightBar.rev
-                anchors.fill: parent
-                anchors.topMargin: Theme.barPadding
-                anchors.bottomMargin: Theme.barPadding
-            }
-        }
-    }}
+    SolidBar { id: bottomBar
+        edge: Edges.Bottom
+        thickness: Theme.align(Theme.fontSize*2 + Theme.barPadding*2)
+        endPadding: Theme.barBaseSze
+        Bottom { anchors.fill: parent }
+    }
 
     ScreenFrame {}
 }

@@ -7,10 +7,8 @@ PanelWindow { id: root
     property real thickness: Theme.barBaseSze
     property real overhang: 0  // extra transparent window past the bar, reserves nothing
     property bool reserve: true
-    property bool yields: false
-    readonly property bool split: yields && reserve
+    property bool yields: false  // make room for other programs, e.g. the on-screen keyboard
 
-    // Space other bars take at the start and end
     property real insetStart: 0
     property real insetEnd: 0
 
@@ -22,19 +20,22 @@ PanelWindow { id: root
         top: edge === Edges.Top || vertical
         bottom: edge === Edges.Bottom || vertical
     }
-    exclusiveZone: reserve && !yields ? thickness : 0
+    exclusionMode: yields ? ExclusionMode.Normal : ExclusionMode.Ignore
+    // a yielding bar is put inside all reserved space, so step back out over its own
+    readonly property real edgeMargin: yields && reserve ? -thickness : 0
     implicitWidth: vertical ? thickness + overhang : 0
     implicitHeight: vertical ? 0 : thickness + overhang
 
     margins {
-        left:   split && edge === Edges.Left   ? -thickness : 0
-        right:  split && edge === Edges.Right  ? -thickness : 0
-        top:    split && edge === Edges.Top    ? -thickness : 0
-        bottom: split && edge === Edges.Bottom ? -thickness : 0
+        left:   edge === Edges.Left   ? edgeMargin : vertical ? 0 : insetStart
+        right:  edge === Edges.Right  ? edgeMargin : vertical ? 0 : insetEnd
+        top:    edge === Edges.Top    ? edgeMargin : vertical ? insetStart : 0
+        bottom: edge === Edges.Bottom ? edgeMargin : vertical ? insetEnd : 0
     }
 
+    // An invisible window that only reserves the space
     LazyLoader {
-        active: root.split
+        active: root.reserve
         PanelWindow {
             anchors {
                 left: root.edge === Edges.Left || !root.vertical
