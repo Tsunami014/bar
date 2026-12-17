@@ -7,18 +7,18 @@ import ".."
 
 Bubble { id: root
     property var src
-    property var info: src.info ?? []
+    property var info: src?.info ?? []
 
     property int edge: Edges.Left
     readonly property bool horizontal: edge === Edges.Top || edge === Edges.Bottom
 
     // The bubble
-    property string ico: src.ico ?? ""
+    property string ico: src?.ico ?? ""
     property string text: ""  // extra line under the icon
     property double txtSize: horizontal ? 1.2 : text ? 1.3 : 1.5
-    property var click: src.open ?? null  // run on click, if the component can open something
+    property var click: src?.open ?? null  // run on click, if the component can open something
     type: Theme.chipBblTyp
-    col: src.col ?? Theme.colFg
+    col: src?.col ?? Theme.colFg
     Layout.fillWidth: !horizontal
     Layout.fillHeight: horizontal
     Layout.alignment: horizontal ? Qt.AlignVCenter : Qt.AlignHCenter

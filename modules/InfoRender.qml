@@ -21,6 +21,26 @@ ColumnLayout { id: root
             radius: height * Theme.capsuleRound
             color: root.col
         }
+        property Component section: RowLayout {
+            readonly property real vMargin: Theme.barSpacing
+            spacing: Theme.barSpacing
+
+            component Line: Rectangle {
+                Layout.fillWidth: true
+                implicitWidth: Theme.fontSize*2
+                implicitHeight: 4
+                radius: height * Theme.capsuleRound
+                color: root.col
+            }
+
+            Line {}
+            Txt {
+                text: entry.conts ?? ""
+                col: root.col
+                font.pixelSize: Theme.fontSize*1.2
+            }
+            Line {}
+        }
         property Component sep: Item {
             readonly property real vMargin: Theme.barSpacing/2
         }

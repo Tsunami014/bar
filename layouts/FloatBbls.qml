@@ -69,7 +69,13 @@ Scope { id: root
         }
     }
 
-    Border { edge: Edges.Bottom }
+    Border {
+        edge: Edges.Bottom
+        yields: false // For more accuracy
+        insetStart: botBar.insetStart + botBar.thickness/2
+        insetEnd: botBar.insetEnd + botBar.thickness/2
+        margins.bottom: botBar.thickness
+    }
     ExpandBar { id: botBar
         edge: Edges.Bottom
         round: true

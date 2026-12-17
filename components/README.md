@@ -42,6 +42,8 @@ Fullwidth means it will expand to be as long as the longest item.
 Possible types are:
 - `hr`: A horizontal rule. No keys.
 - `sep`: A small gap. No keys.
+- `section`: A titled divider. Keys:
+    - `conts` - The title
 - `text`: Just plain text. Keys:
     - `conts` - The text contents
     - `bold` (optional) - Whether to bold the text or leave it as unbold
