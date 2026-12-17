@@ -33,6 +33,7 @@ Singleton { id: root
 
 
 // -- Public --
+    readonly property string desc: ok? w.desc : (w ? "Weather error" : "No weather data")
     Process { id: refreshcmd; command: ["weather-daemon", "-once"] }
     function refresh() { refreshcmd.running = true }
 

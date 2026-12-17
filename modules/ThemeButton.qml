@@ -35,6 +35,8 @@ Bubble { id: root
     property int edge: Edges.Left
     readonly property bool vertical: edge === Edges.Left || edge === Edges.Right  // the bar runs up/down
 
+    readonly property real popOff: Theme.popupGap > 0 ? Theme.barPadding + Theme.barBorder + Theme.popupGap : 0
+
     property int hoverIndex: -1
     property real popTop: 0
     property real popLeft: 0
@@ -76,8 +78,8 @@ Bubble { id: root
     // Invisible column (as mouse tracking only works on the window first clicked on, not the popup)
     Column {
         id: hits
-        x: root.edge === Edges.Left ? root.width + root.popPad
-         : root.edge === Edges.Right ? -root.popPad - 2  // 2 is the width of each item
+        x: root.edge === Edges.Left ? root.width + root.popOff + root.popPad
+         : root.edge === Edges.Right ? -root.popOff - root.popPad - 2  // 2 is the width of each item
          : root.popLeft + root.popPad
         y: root.popTop + root.popPad
         opacity: 0
@@ -142,7 +144,8 @@ Bubble { id: root
                        : Edges.Bottom | Edges.Right
                 adjustment: PopupAdjustment.None
                 rect {
-                    x: root.edge === Edges.Left ? root.width : root.edge === Edges.Right ? 0 : root.popLeft
+                    x: root.edge === Edges.Left ? root.width + root.popOff
+                     : root.edge === Edges.Right ? -root.popOff : root.popLeft
                     y: root.vertical ? root.popTop : root.edge === Edges.Top ? root.height : 0
                     width: 1
                     height: 1

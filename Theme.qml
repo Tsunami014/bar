@@ -165,6 +165,7 @@ Singleton { id: root
     readonly property int animMs: 120
     readonly property double capsuleRound: Math.min(0.5, Math.max(0.01, pick("capsuleRound", 0.45))) // >0 and <=0.5
     readonly property real lighten: pal.lighten
+    readonly property int popupGap: align(pick("popupGap", 0))  // > 0: popups float this far off their bubble
 
     // Bubble types
     enum BublTyps {
@@ -175,8 +176,13 @@ Singleton { id: root
         BublDarkBordr, // Dark inside with colour border and cream
         BublBorder, // Light inside with colour border
         BublFlat, // Just plain colour
-        BublFlatDark // Inverse of above
+        BublFlatBorder, // Same as above with cream border
+        BublFlatDark // Inverse of above (with colour border)
     }
+    readonly property var bublBarTyp: pick("bublBarTyp", Theme.BublFlatDark)
     readonly property var chipBblTyp: pick("chipBblTyp", Theme.BublFill)
     readonly property var cmdBtnTyp: pick("cmdBtnTyp", Theme.BublDark)
+    readonly property var sliderTrackTyp: pick("sliderTrackTyp", Theme.BublDarkBordr)
+    readonly property var sliderFillTyp: pick("sliderFillTyp", Theme.BublFill)
+    readonly property var sliderHandleTyp: pick("sliderHandleTyp", Theme.BublFill)
 }

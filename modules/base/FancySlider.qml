@@ -50,7 +50,7 @@ Item { id: root
 
     Bubble { id: bg
         anchors.fill: parent
-        type: Theme.BublDarkBordr
+        type: Theme.sliderTrackTyp
         col: root.fillcol
         radius: root.radius
 
@@ -65,7 +65,7 @@ Item { id: root
                 width: bg.width
                 height: bg.height
                 y: -clipper.y  // keep the fill still while the clip window moves
-                type: Theme.BublFill
+                type: Theme.sliderFillTyp
                 col: root.fillcol
                 radius: bg.radius
             }
@@ -78,7 +78,7 @@ Item { id: root
         radius: root.radius
         x: root.horiz ? root.travel * root.position : 0
         y: root.horiz ? 0 : root.travel * (1 - root.position)
-        type: Theme.BublFill
+        type: Theme.sliderHandleTyp
         col: root.handlecol
         padAmnt: 0
         shadowAmnt: 0.5

@@ -24,7 +24,7 @@ Scope { id: root
         color: Theme.colTransparent
         mask: Region { item: leftBubble }
 
-        FloatBar { id: leftBubble
+        BubbleBar { id: leftBubble
             x: root.gap
             y: root.gap
             width: root.leftW
@@ -64,7 +64,7 @@ Scope { id: root
 
             Hit { rev: rightRev; cursorShape: undefined }
 
-            FloatBar {
+            BubbleBar {
                 width: root.rightW
                 height: parent.height
                 clip: true

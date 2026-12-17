@@ -3,7 +3,7 @@ import "../.."
 
 Rectangle { id: root
     property var type: Theme.BublDarkBordr
-    // Everything marked CHNG is theme-dependent
+    // Everything marked CHNG is theme-dependent. Remember to also update ExactBubl.qml
 
     property color col: "#FFF"
     Behavior on col { ColorAnimation { duration: Theme.animMs } }
@@ -24,10 +24,6 @@ Rectangle { id: root
     readonly property real activeCreamWid: cream.active? Theme.creamWidth : 0
     readonly property real fullBordr: Theme.bubblePad*padAmnt + Theme.borderWidth + activeCreamWid
 
-    // CHNG
-    property bool hang: type !== Theme.BublFlat && type !== Theme.BublFlatDark
-        && shadowAmnt != 0
-
     implicitWidth: content.childrenRect.width + fullBordr*2
     implicitHeight: content.childrenRect.height + fullBordr*2
 
@@ -35,7 +31,7 @@ Rectangle { id: root
 
     // CHNG
     property color fg:
-        type === Theme.BublFill || type === Theme.BublFlat || type === Theme.BublPlain? Qt.darker(mid, Theme.lighten*2.2) :
+        type === Theme.BublFill || type === Theme.BublFlat || type === Theme.BublFlatBorder || type === Theme.BublPlain? Qt.darker(mid, Theme.lighten*2.2) :
         type === Theme.BublFlatDark? Qt.lighter(mid, Theme.lighten*2) :
         type === Theme.BublBorder? Qt.darker(mid, Theme.lighten*2) :
         type === Theme.BublDark || type === Theme.BublDarkBordr? Qt.lighter(mid, Theme.lighten) :
@@ -60,7 +56,7 @@ Rectangle { id: root
             0,
             (c.hslLightness + Theme.colBg.hslLightness*2)/3,
         ) :
-        type === Theme.BublFill || type === Theme.BublFlat? Qt.hsla(
+        type === Theme.BublFill || type === Theme.BublFlat || type === Theme.BublFlatBorder? Qt.hsla(
             c.hslHue,
             c.hslSaturation*0.95,
             c.hslLightness*1.02,
@@ -70,7 +66,7 @@ Rectangle { id: root
     // CHNG
     function shadowOf(c) {
         return type === Theme.BublOutline? c :
-        type === Theme.BublFlat? fillOf(c) :
+        type === Theme.BublFlat || type === Theme.BublFlatBorder? fillOf(c) :
         type === Theme.BublBorder? Qt.hsla(
             c.hslHue,
             c.hslSaturation * 0.3,
@@ -108,7 +104,12 @@ Rectangle { id: root
     // Hard shadow
     Loader {
         z: -1
-        active: hang
+        // CHNG
+        active:
+            type !== Theme.BublFlat &&
+            type !== Theme.BublFlatDark &&
+            type !== Theme.BublFlatBorder &&
+            shadowAmnt != 0
         sourceComponent: Rectangle {
             y: Theme.bubbleShadow*shadowAmnt
             width: root.width
@@ -118,13 +119,16 @@ Rectangle { id: root
         }
     }
     border.color: shadowCol
-    border.width: type === Theme.BublFlat? 0 : Theme.borderWidth
+    border.width: type === Theme.BublFlat || type === Theme.BublFlatBorder? 0 : Theme.borderWidth
 
     // Thin cream border
     Loader {
         id: cream
         // CHNG
-        active: root.type === Theme.BublDarkBordr || root.type === Theme.BublFill
+        active:
+            root.type === Theme.BublDarkBordr ||
+            root.type === Theme.BublFill ||
+            root.type === Theme.BublFlatBorder
         sourceComponent: Rectangle {
             x: Theme.borderWidth
             y: Theme.borderWidth
@@ -134,8 +138,9 @@ Rectangle { id: root
             color: Theme.colTransparent
             // CHNG
             border.color:
-                root.type == Theme.BublFill? Qt.lighter(root.mid, Theme.lighten*1.3) :
-                root.fg
+                root.type == Theme.BublFill || root.type === Theme.BublFlatBorder
+                ? Qt.lighter(root.mid, Theme.lighten*1.3)
+                : root.fg
             border.width: Theme.creamWidth
         }
     }

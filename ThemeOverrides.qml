@@ -29,6 +29,13 @@ QtObject { id: root
     property var bubbleShadow  // The size of the extra drop shadow on some bubbles
 
     // Bubble type overrides
+    property var bublBarTyp
     property var chipBblTyp  // Chips, Theme bubble
     property var cmdBtnTyp  // Command buttons
+    property var sliderTrackTyp
+    property var sliderFillTyp
+    property var sliderHandleTyp
+
+    // Misc
+    property var popupGap
 }

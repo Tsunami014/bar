@@ -54,7 +54,7 @@ ColumnLayout { id: root
 
     Item { Layout.fillHeight: true }
 
-    Small { src: Battery }
+    Small { src: Battery; group: grpref+"b" }
     ThemeButton {
         ico: true
         txtSize: 1.1
