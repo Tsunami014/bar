@@ -4,15 +4,20 @@ import Quickshell
 import ".."
 import "../.."
 
-EdgePopup {
-    id: pop
+EdgePopup { id: pop
     required property var item  // the SystemTray item this menu belongs to
     property color col
+    property var align:
+        edge === Edges.Left? Text.AlignLeft :
+        edge === Edges.Right? Text.AlignRight :
+        Text.AlignLeft
 
     ColumnLayout {
         Text {
             text: pop.item.title || pop.item.tooltipTitle
             color: pop.col
+            horizontalAlignment: pop.align
+            Layout.fillWidth: true
             font.family: Theme.fontFamily
             font.pixelSize: Theme.fontSize*1.2
             font.bold: true

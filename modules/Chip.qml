@@ -39,7 +39,7 @@ Bubble { id: root
     EdgePopup {
         rev: thisrev
         edge: root.edge
-        InfoRender { col: root.col; items: root.info }
+        InfoRender { col: root.col; items: root.info; edge: root.edge }
     }
 
     Hit { id: ht

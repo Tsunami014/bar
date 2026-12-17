@@ -6,6 +6,11 @@ import ".."
 ColumnLayout { id: root
     property var items
     property color col: Theme.colFg
+    property var edge: Edges.Left
+    property var defalign:
+        edge === Edges.Left? Text.AlignLeft :
+        edge === Edges.Right? Text.AlignRight :
+        Text.AlignHCenter
     spacing: 0
 
     readonly property QtObject types: QtObject {
@@ -23,7 +28,7 @@ ColumnLayout { id: root
             col: root.col
             text: entry.conts ?? ""
             font.bold: entry.bold ?? false
-            horizontalAlignment: entry.centre ? Text.AlignHCenter : Text.AlignLeft
+            horizontalAlignment: entry.centre ? Text.AlignHCenter : defalign
         }
         property Component double: RowLayout { id: dbl; readonly property var entry: parent.entry
             spacing: Theme.barSpacing

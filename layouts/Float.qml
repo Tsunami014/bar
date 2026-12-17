@@ -41,44 +41,26 @@ Scope { id: root
         }
     }
 
-    Reveal { id: rightRev }
-    Bar { id: rightBar
+    PeekBar { id: rightBar
         edge: Edges.Right
-        thickness: root.peek
-        overhang: root.rightW + root.gap - root.peek
-        yields: true
-        color: Theme.colTransparent
-        mask: Region { item: zone }
+        panelW: root.rightW
+        gap: root.gap
+        peek: root.peek
 
-        Item { id: zone
-            readonly property bool open: rightRev.expand
+        BubbleBar {
+            width: root.rightW
+            height: parent.height
+            clip: true
 
-            x: open ? 0 : parent.width - root.peek
-            y: open ? root.gap : Theme.snap(parent.height/3)
-            width: parent.width - x
-            height: open ? parent.height - root.gap*2 : Theme.snap(parent.height/3)
-
-            Behavior on x { NumberAnimation { duration: Theme.animMs; easing.type: Easing.OutCubic } }
-            Behavior on y { NumberAnimation { duration: Theme.animMs; easing.type: Easing.OutCubic } }
-            Behavior on height { NumberAnimation { duration: Theme.animMs; easing.type: Easing.OutCubic } }
-
-            Hit { rev: rightRev; cursorShape: undefined }
-
-            BubbleBar {
-                width: root.rightW
-                height: parent.height
-                clip: true
-
-                Right { id: rightContent
-                    rev: rightRev
-                    x: root.inner
-                    y: root.gap - zone.y + Theme.barRound/2
-                    width: root.rightW - root.inner*2
-                    height: rightBar.height - root.gap*2 - Theme.barRound
-                    enabled: zone.open
-                    opacity: zone.open ? 1 : 0
-                    Behavior on opacity { NumberAnimation { duration: Theme.animMs } }
-                }
+            Right {
+                rev: rightBar.rev
+                x: root.inner
+                y: root.gap - rightBar.zoneY + Theme.barRound/2
+                width: root.rightW - root.inner*2
+                height: rightBar.height - root.gap*2 - Theme.barRound
+                enabled: rightBar.open
+                opacity: rightBar.open ? 1 : 0
+                Behavior on opacity { NumberAnimation { duration: Theme.animMs } }
             }
         }
     }

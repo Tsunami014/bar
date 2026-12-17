@@ -20,7 +20,7 @@ BotCol { id: root
             Loader {
                 visible: root.full
                 active: root.full
-                sourceComponent: InfoRender { col: root.col; items: root.info }
+                sourceComponent: InfoRender { col: root.col; items: root.info; edge: Edges.Bottom }
             }
             Text {
                 id: bottxtit

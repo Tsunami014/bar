@@ -38,7 +38,6 @@ ColumnLayout { id: root
 
     Section {
         Small { src: Wifi; col: Theme.colPurple }
-        Small { src: BlueTth; col: Theme.colIndigo }
         Stat { src: Cpu;     col: Theme.colGreen }
         Stat { src: Memory;  col: Theme.colBlue }
     }

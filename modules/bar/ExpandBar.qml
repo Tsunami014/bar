@@ -20,6 +20,7 @@ Bar { id: root
     property real collapsedThickness: Theme.barBaseSze
     property real expandedThickness: 0  // > 0: grow mode, the bar grows to this while open
     property real growPadding: 0        // grow mode: space around the content, across the bar
+    property bool round: false
 
     overhang: grows ? expandedThickness - thickness : 0
     Behavior on thickness { NumberAnimation { duration: Theme.animMs; easing.type: Easing.OutCubic } }
@@ -36,6 +37,7 @@ Bar { id: root
         clip: root.grows
         implicitWidth: root.thickness
         implicitHeight: root.thickness
+        radius: root.round? (root.vertical? width/2 : height/2) : 0
         anchors {
             left: root.edge === Edges.Left || !root.vertical ? parent.left : undefined
             right: root.edge === Edges.Right || !root.vertical ? parent.right : undefined

@@ -12,6 +12,7 @@ PopupWindow { id: col
     property real x0: 0 // Where this column starts along the bar
     property real leftH: 0 // Neighbors heights
     property real rightH: 0
+    property bool full
     property Reveal rev: null
 
     readonly property real pad: Theme.barSpacing

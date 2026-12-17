@@ -28,25 +28,18 @@ ColumnLayout { id: root
     }
 
     Section {
+        Btns.LockBtn { Layout.fillWidth: true; txtSize: 1 }
+        Btns.IdleBtn { Layout.fillWidth: true; txtSize: 1 }
+    }
+
+    Item { Layout.fillHeight: true }
+
+    Section {
         Layout.fillHeight: true
         Layout.maximumHeight: implicitHeight
         Slidr { src: Brightness; col: Theme.colRed; handlecol: Theme.colOrange }
         Item { Layout.preferredHeight: Theme.barSpacing }
         Slidr { src: Volume; col: Theme.colIndigo; handlecol: Theme.colBlue }
-    }
-
-    Item { Layout.fillHeight: true }
-
-    Section {
-        Chp { src: Disk; col: Theme.colPurple }
-        Chp { src: Weather; col: Theme.colYellow }
-    }
-
-    Item { Layout.fillHeight: true }
-
-    Section {
-        Btns.LockBtn { Layout.fillWidth: true; txtSize: 1 }
-        Btns.IdleBtn { Layout.fillWidth: true; txtSize: 1 }
     }
 
     Item { Layout.fillHeight: true }

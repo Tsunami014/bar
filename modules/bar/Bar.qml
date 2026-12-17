@@ -5,6 +5,7 @@ import "../.."
 PanelWindow { id: root
     property int edge: Edges.Left
     property real thickness: Theme.barBaseSze
+    property real reserveSize: thickness
     property real overhang: 0  // extra transparent window past the bar, reserves nothing
     property bool reserve: true
     property bool yields: false  // make room for other programs, e.g. the on-screen keyboard
@@ -22,7 +23,7 @@ PanelWindow { id: root
     }
     exclusionMode: yields ? ExclusionMode.Normal : ExclusionMode.Ignore
     // a yielding bar is put inside all reserved space, so step back out over its own
-    readonly property real edgeMargin: yields && reserve ? -thickness : 0
+    readonly property real edgeMargin: yields && reserve ? -reserveSize : 0
     implicitWidth: vertical ? thickness + overhang : 0
     implicitHeight: vertical ? 0 : thickness + overhang
 
@@ -44,7 +45,7 @@ PanelWindow { id: root
                 top: root.edge === Edges.Top || root.vertical
                 bottom: root.edge === Edges.Bottom || root.vertical
             }
-            exclusiveZone: root.thickness
+            exclusiveZone: root.reserveSize
             implicitWidth: root.vertical ? root.thickness : 0
             implicitHeight: root.vertical ? 0 : root.thickness
             color: "transparent"
