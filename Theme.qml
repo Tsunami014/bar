@@ -132,9 +132,9 @@ Singleton { id: root
         return 1
     }
     // Window sizes and anything shared between windows, whole logical px and whole device px
-    function align(v) { return Math.round(v / pxStep) * pxStep }
+    function align(v) { return Math.floor(v / pxStep) * pxStep }
     // Positions and sizes inside a window, whole device px
-    function snap(v) { return Math.round(v * dpr) / dpr }
+    function snap(v) { return Math.floor(v * dpr) / dpr }
 
 
     // Font

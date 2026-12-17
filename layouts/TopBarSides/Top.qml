@@ -6,7 +6,7 @@ import "../../components"
 import "../../modules"
 
 RowLayout {
-    spacing: Theme.barSpacing
+    spacing: Theme.barSpacing*2
     component Chp: Chip {
         edge: Edges.Top
         group: "top"
@@ -14,15 +14,10 @@ RowLayout {
         txtSize: 1
     }
 
-    Btns.ExeBtn { Layout.fillWidth: false; Layout.preferredWidth: height }
-    ThemeButton { edge: Edges.Top; txtSize: 1; Layout.fillHeight: true }
-
-    Item { Layout.fillWidth: true }
-
-    Chp { src: Clock; col: Theme.colGreen
+    Chp { src: Clock; col: Theme.colOrange
         text: Clock.format("ddd d MMM  h:mm AP")
     }
-    Chp { src: Weather; col: Theme.colOrange
+    Chp { src: Weather; col: Theme.colYellow
         text: Weather.ico + "  " + Weather.desc + "  " + Weather.fullval
     }
 
@@ -65,4 +60,9 @@ RowLayout {
     Chp { src: Battery
         text: Battery.ico + "  " + Battery.fullval
     }
+
+    Item { Layout.fillWidth: true }
+
+    ThemeButton { edge: Edges.Top; txtSize: 1; Layout.fillHeight: true }
+    Btns.ExeBtn { Layout.fillWidth: false; Layout.preferredWidth: height }
 }

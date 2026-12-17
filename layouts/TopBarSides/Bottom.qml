@@ -9,6 +9,7 @@ RowLayout { id: root
     property Reveal rev
     spacing: Theme.barSpacing
 
+    component EndGap: Item { Layout.preferredWidth: Theme.barSpacing }
     component Gap: Item { Layout.preferredWidth: Theme.barSpacing*2 }
     component Slidr: SrcSlider {
         live: root.rev.expand
@@ -19,6 +20,7 @@ RowLayout { id: root
         Layout.preferredWidth: 0
         Layout.alignment: Qt.AlignVCenter
     }
+    EndGap {}
 
     Btns.LockBtn { Layout.fillWidth: false; Layout.preferredWidth: height }
     Btns.IdleBtn { Layout.fillWidth: false; Layout.preferredWidth: height }
@@ -36,4 +38,6 @@ RowLayout { id: root
     Btns.RotBtn { Layout.fillWidth: false; Layout.preferredWidth: height }
     Btns.PopKbdBtn { Layout.fillWidth: false; Layout.preferredWidth: height }
     Btns.TouchDbgBtn { Layout.fillWidth: false; Layout.preferredWidth: height }
+
+    EndGap {}
 }

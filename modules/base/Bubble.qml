@@ -90,6 +90,12 @@ Rectangle { id: root
         Qt.darker(c, Theme.lighten*2)
     }
 
+    // CHNG
+    function colFillOf(c) {
+        return type === Theme.BublDark
+            ? shadowOf(c) : fillOf(c)
+    }
+
     color: fillOf(col)
     property color shadowCol: shadowOf(mid)
 
@@ -97,8 +103,8 @@ Rectangle { id: root
     Gradient {
         id: fillGrad
         orientation: root.gradOrient
-        GradientStop { position: 0.0; color: root.fillOf(root.col) }
-        GradientStop { position: 1.0; color: root.fillOf(root.col2) }
+        GradientStop { position: 0.0; color: root.colFillOf(root.col) }
+        GradientStop { position: 1.0; color: root.colFillOf(root.col2) }
     }
 
     // Hard shadow

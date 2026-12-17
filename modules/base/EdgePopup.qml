@@ -58,8 +58,10 @@ Hover { id: root
                 adjustment: PopupAdjustment.Slide
                 rect {
                     // the middle of the side of the item that faces away from the bar
-                    x: root.edge === Edges.Left ? root.width : root.edge === Edges.Right ? 0 : root.width/2
-                    y: root.edge === Edges.Top ? root.height : root.edge === Edges.Bottom ? 0 : root.height/2
+                    x: (root.edge === Edges.Left ? root.width : root.edge === Edges.Right ? 0 : root.width/2)
+                        + (root.edge === Edges.Left? 1 : root.edge === Edges.Right? -1 : 0) * Theme.align(root.attachPad)
+                    y: (root.edge === Edges.Top ? root.height : root.edge === Edges.Bottom ? 0 : root.height/2)
+                        + (root.edge === Edges.Top? 1 : root.edge === Edges.Bottom? -1 : 0) * Theme.align(root.attachPad)
                 }
             }
             mask: Region { item: root.detached ? pop.contentItem : popRect }
@@ -109,9 +111,13 @@ Hover { id: root
                             right: root.edge === Edges.Right || !root.vertical ? parent.right : undefined
                             top: root.edge === Edges.Top || root.vertical ? parent.top : undefined
                             bottom: root.edge === Edges.Bottom || root.vertical ? parent.bottom : undefined
+                            topMargin: root.vertical? Theme.barRound : 0
+                            bottomMargin: anchors.topMargin
+                            leftMargin: !root.vertical? Theme.barRound : 0
+                            rightMargin: anchors.leftMargin
                         }
                         implicitWidth: root.vertical ? Math.max(Theme.barBorder, root.attachPad) : 0
-                        implicitHeight: root.vertical ? 0 : Math.max(Theme.barBorder, root.attachPad)
+                        implicitHeight: !root.vertical ? Math.max(Theme.barBorder, root.attachPad) : 0
                         color: Theme.colBg
                     }
                     Corner {
@@ -120,10 +126,6 @@ Hover { id: root
                             right: root.edge === Edges.Right ? parent.right : undefined
                             top: root.edge === Edges.Top || root.vertical ? parent.top : undefined
                             bottom: root.edge === Edges.Bottom ? parent.bottom : undefined
-                            leftMargin: root.edge === Edges.Left ? root.attachPad : 0
-                            rightMargin: root.edge === Edges.Right ? root.attachPad : 0
-                            topMargin: root.edge === Edges.Top ? root.attachPad : 0
-                            bottomMargin: root.edge === Edges.Bottom ? root.attachPad : 0
                         }
                         rx: root.vertical ? (root.edge === Edges.Right ? 1 : 0) : 1
                         ry: root.vertical ? 1 : (root.edge === Edges.Bottom ? 1 : 0)
@@ -134,10 +136,6 @@ Hover { id: root
                             right: root.edge === Edges.Right || !root.vertical ? parent.right : undefined
                             top: root.edge === Edges.Top ? parent.top : undefined
                             bottom: root.edge === Edges.Bottom || root.vertical ? parent.bottom : undefined
-                            leftMargin: root.edge === Edges.Left ? root.attachPad : 0
-                            rightMargin: root.edge === Edges.Right ? root.attachPad : 0
-                            topMargin: root.edge === Edges.Top ? root.attachPad : 0
-                            bottomMargin: root.edge === Edges.Bottom ? root.attachPad : 0
                         }
                         rx: root.vertical ? (root.edge === Edges.Right ? 1 : 0) : 0
                         ry: root.vertical ? 0 : (root.edge === Edges.Bottom ? 1 : 0)
