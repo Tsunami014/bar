@@ -6,7 +6,7 @@ Item { id: root
     property Reveal rev: null
     property real insetStart: 0
     property real insetEnd: 0
-    readonly property bool full: rev?.force === true
+    readonly property bool full: rev?.pinned === true
     default property list<BotCol> modules
 
     readonly property var columns: Array.from(modules)

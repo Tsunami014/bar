@@ -65,7 +65,7 @@ Hover { id: root
             mask: Region { item: root.detached ? pop.contentItem : popRect }
             implicitWidth: Theme.align((innerItems.wanted || 1) + outerItems.margin*2 + (root.vertical
                 ? (root.detached ? root.offset + Theme.barBorder*2 : root.attachPad + Theme.barBorder)
-                : Theme.barRound*2))
+                : (root.detached ? Theme.barBorder*2 : Theme.barRound*2)))
             implicitHeight: Theme.align((innerItems.hwanted || 1) + outerItems.margin*2 + (root.vertical
                 ? (root.detached ? Theme.barBorder*2 : Theme.barRound*2)
                 : (root.detached ? root.offset + Theme.barBorder*2 : root.attachPad + Theme.barBorder)))

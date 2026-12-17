@@ -41,9 +41,7 @@ ColumnLayout { id: root
 
     Item { Layout.fillHeight: true }
 
-    Workspaces {
-        type: Theme.BublOutline
-    }
+    WorkspacesBubl { type: Theme.BublOutline }
 
     Item { Layout.fillHeight: true }
 

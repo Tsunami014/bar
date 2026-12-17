@@ -26,7 +26,7 @@ ColumnLayout {
     Item { Layout.fillHeight: true }
 
     component ChipB: Chip { group: grpref+"b" }
-    Workspaces {}
+    WorkspacesBubl {}
     ChipB { src: Battery }
     ThemeButton {
         Layout.fillWidth: true

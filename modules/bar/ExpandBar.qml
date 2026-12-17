@@ -56,4 +56,5 @@ Bar { id: root
             y: root.vertical ? 0 : root.edge === Edges.Top ? parent.height - height - root.growPadding : root.growPadding
         }
     }
+    property alias strip: strip
 }

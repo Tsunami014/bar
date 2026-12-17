@@ -56,7 +56,7 @@ ColumnLayout { id: root
     Item { Layout.fillHeight: true }
 
     Section {
-        Workspaces { type: Theme.BublFlatDark }
+        Workspaces {}
     }
 
     Item { Layout.fillHeight: true }

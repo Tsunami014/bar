@@ -6,14 +6,11 @@ Singleton {
     id: root
     property var opens: ({})
 
-    function opened(group, item) {
+    function claim(group, item) {
         if (!group) return
         const prev = opens[group]
         opens[group] = item
-        item.changeActive(true)
-        if (prev && prev !== item) {
-            prev.changeActive(false)
-        }
+        if (prev && prev !== item) prev.close()
     }
 
     function unreg(group, item) {

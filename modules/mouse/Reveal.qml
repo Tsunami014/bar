@@ -14,96 +14,60 @@ QtObject { id: root
 
     property var link
 // Externals
-    property bool expand: false // Reference this in other code
-    onExpandChanged: {
-        if (!link) return
-        if (expand) link.counts += 1
-        else link.counts -= 1
+    property bool expand: false  // Reference this in other code
+    property bool pinned: false  // clicked open
+    property bool hoverOpen: false  // opened by the pointer
+    property int counts: 0  // used by Hover/Hit
+
+    readonly property bool inside: counts > 0
+    readonly property bool wanted: pinned || hoverOpen
+
+    // Only fires going 0 <-> more, so 2 -> 1 can't take the group back
+    onInsideChanged: {
+        if (!inside) { linger.restart(); return }
+        linger.stop()
+        claim()
+        hoverOpen = true
     }
-    // Used by Hit objects
-    property int counts: 0
+    onCountsChanged: if (counts < 0) {
+        console.warn("Reveal: counts went negative")
+        counts = 0
+    }
+
+    onWantedChanged: apply()
+    function apply() { if (!Theme.expandLock) expand = wanted }
+    function claim() { if (!Theme.expandLock) GroupMgr.claim(group, root) }
+
     function toggleForce() {
-        if (Theme.expandLock) return;
-        if (force) {
-            force = false
-            if (collapseTimer.running) collapseTimer.stop()
-        } else {
-            force = true
-        }
-        updExpand()
+        if (Theme.expandLock) return
+        if (pinned) close()
+        else { claim(); pinned = true }
     }
     function close() {
-        force = counts > 0 ? false : undefined
-        if (collapseTimer.running) {
-            collapseTimer.stop()
-            collapse()
-        }
+        linger.stop()
+        pinned = false
+        hoverOpen = false
     }
 
-// Internals
-    property var force
-    function updExpand() {
-        if (Theme.expandLock) {
-            collapseTimer.stop()
-            return;
-        }
-        if (force !== undefined) {
-            collapseTimer.stop()
-            expand = force
-            if (expand) GroupMgr.opened(group, root)
-            return;
-        }
-        const resultexpand = counts > 0
-        if (resultexpand) {
-            GroupMgr.opened(group, root)
-            collapseTimer.stop()
-            expand = true
-        } else {
-            if (active) {
-                collapseTimer.restart()
-            } else {
-                collapseTimer.stop()
-                expand = false
-            }
-        }
+    onExpandChanged: if (link) link.counts += expand ? 1 : -1
+
+    property Timer linger: Timer {
+        interval: 300
+        onTriggered: root.hoverOpen = false
     }
-    onCountsChanged: {
-        if (counts < 0) {
-            console.warn("Uhhh there's a big problem, the math isn't mathing")
-            counts = 0
-        } else if (counts == 0 && force === false) {
-            force = undefined
-        }
-        updExpand()
-    }
-    onForceChanged: updExpand()
     property Connections lockWatch: Connections {
         target: Theme
-        function onExpandLockChanged() { root.updExpand() }
-    }
-
-    // From GroupMgr
-    property bool active: true
-    function changeActive(actv) {
-        active = actv
-        if (!active) {
-            if (force) force = undefined
-            if (collapseTimer.running) {
-                collapseTimer.stop()
-                collapse()
-            }
+        function onExpandLockChanged() {
+            if (Theme.expandLock) return
+            root.hoverOpen = root.inside
+            if (root.wanted) root.claim()
+            root.apply()
         }
     }
 
-    function collapse() { if (!Theme.expandLock && !force) expand = false }
-    property Timer collapseTimer: Timer {
-        interval: 300
-        repeat: false
-        onTriggered: root.collapse()
-    }
-
+    Component.onCompleted: apply()
     Component.onDestruction: {
-        if (active) GroupMgr.unreg(group, root)
+        GroupMgr.unreg(group, root)
         if (link && expand) link.counts -= 1
     }
 }

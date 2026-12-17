@@ -2,6 +2,7 @@ import QtQuick
 import Quickshell
 import "FloatBblsSides"
 import ".."
+import "../components"
 import "../modules/bar"
 import "../modules/mouse"
 
@@ -50,6 +51,7 @@ Scope { id: root
         BubbleBar {
             x: leftBar.open ? -width : root.peek - width
             y: leftBar.third - parent.y
+            collight: Cmds.anyOn ? Theme.colPalette : Theme.colBorder
             width: root.popW
             height: leftBar.third
             Behavior on x { NumberAnimation { duration: Theme.animMs; easing.type: Easing.OutCubic } }

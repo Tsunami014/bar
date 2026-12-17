@@ -33,7 +33,7 @@ Scope {
     }
     ExpandBar { id: topBar
         edge: Edges.Top
-        rev.force: 1 // Start open
+        rev.pinned: true // Start open
         expandedThickness: Theme.align(Theme.fontSize*2.5 + Theme.barPadding*2)
         growPadding: Theme.snap(Theme.barPadding/2)
         expanded: Top {

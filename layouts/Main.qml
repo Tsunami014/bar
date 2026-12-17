@@ -2,6 +2,7 @@ import QtQuick
 import Quickshell
 import "MainSides"
 import ".."
+import "../components"
 import "../modules/bar"
 
 Scope {
@@ -25,6 +26,22 @@ Scope {
         expanded: Top {
             anchors.fill: parent
             insetStart: topBar.insetStart
+        }
+        Loader {
+            anchors.fill: topBar.strip
+            active: Cmds.anyOn && !topBar.rev.expand
+            sourceComponent: Rectangle {
+                anchors.fill: parent
+                anchors.rightMargin: rightBar.thickness
+                color: Theme.colPalette
+                NumberAnimation on opacity {
+                    from: 0.0; to: 0.5
+                    duration: Theme.animMs
+                    easing.type: Easing.OutCubic
+                    running: true
+                }
+                radius: height/2
+            }
         }
     }
     ExpandBar { id: bottomBar

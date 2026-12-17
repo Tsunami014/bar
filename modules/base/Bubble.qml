@@ -24,8 +24,8 @@ Rectangle { id: root
     readonly property real activeCreamWid: cream.active? Theme.creamWidth : 0
     readonly property real fullBordr: Theme.bubblePad*padAmnt + Theme.borderWidth + activeCreamWid
 
-    implicitWidth: content.childrenRect.width + fullBordr*2
-    implicitHeight: content.childrenRect.height + fullBordr*2
+    implicitWidth: (item ? item.implicitWidth : 0) + fullBordr*2
+    implicitHeight: (item ? item.implicitHeight : 0) + fullBordr*2
 
     radius: Theme.borderRadius
 

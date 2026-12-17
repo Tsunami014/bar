@@ -45,7 +45,10 @@ Item { id: root
     Connections {
         target: root.Window.window
         function onVisibleChanged() {
-            if (!root.Window.window.visible) root.hovering = false
+            if (!root.Window.window.visible) {
+                root.hovering = false
+                hoverTimer.stop()
+            }
         }
     }
     Timer { id: hoverTimer

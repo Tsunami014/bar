@@ -1,6 +1,7 @@
 pragma Singleton
 import Quickshell
 import "../modules"
+import "../modules/base"
 import ".."
 
 Singleton { id: root
@@ -12,19 +13,20 @@ Singleton { id: root
     }
 
     component LockBtn: Lock { text: run ? "" : ""; runcol: Theme.colPurple }
-    component IdleBtn: TogglCmdBtn {
+    component IdleBtn: CmdBtnBase {
         text: run ? "󰛐" : ""; txtSize: 1.5; runcol: Theme.colOrange
-        cmd: Cmds.killIdleStart; stopcmd: Cmds.killIdleStop }
-    component RotBtn: CmdBtn {
+        run: Cmds.idle; onPressed: Cmds.toggleIdle()
+    }
+    component RotBtn: CmdBtnBase {
         text: run ? "󰆡" : "󰢆"; runcol: Theme.colYellow
-        cmd: Cmds.noAutoRot
+        run: Cmds.rot; onPressed: Cmds.toggleRot()
     }
-    component PopKbdBtn: CmdBtn {
+    component PopKbdBtn: CmdBtnBase {
         text: "󰌌"; runcol: Theme.colBlue
-        cmd: Cmds.popupKbd
+        run: Cmds.kbd; onPressed: Cmds.toggleKbd()
     }
-    component TouchDbgBtn: CmdBtn {
+    component TouchDbgBtn: CmdBtnBase {
         text: "󰓾"; runcol: Theme.colGreen
-        cmd: Cmds.touchDebug
+        run: Cmds.dbg; onPressed: Cmds.toggleDbg()
     }
 }

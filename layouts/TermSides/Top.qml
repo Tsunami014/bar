@@ -19,6 +19,6 @@ RowLayout { id: root
     }
     Tray { edge: Edges.Top; rev: root.rev }
     Item { Layout.preferredWidth: Theme.barSpacing*4 }
-    Workspaces { edge: Edges.Top }
+    WorkspacesBubl { edge: Edges.Top }
     HackLine { Layout.preferredWidth: 0 }
 }

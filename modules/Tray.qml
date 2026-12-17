@@ -39,16 +39,17 @@ GridLayout { id: root
             padAmnt: root.itemPad
             col: modelData.status == Status.NeedsAttention ? Theme.colTertiary :
                 modelData.status == Status.Active ? Theme.colPrimary : Theme.colSecondary
-            item: Image {
-                anchors {
-                    left: parent.left
-                    right: parent.right
-                    top: root.horizontal ? parent.top : undefined
-                    bottom: root.horizontal ? parent.bottom : undefined
+            Layout.preferredHeight: root.horizontal ? -1 : width
+            item: Item {
+                anchors.fill: parent
+                implicitWidth: Theme.fontSize*1.2
+                implicitHeight: Theme.fontSize*1.2
+                Image {
+                    anchors.fill: parent
+                    source: modelData.icon
+                    sourceSize: Qt.size(Theme.fontSize*2*Theme.dpr, Theme.fontSize*2*Theme.dpr)
+                    fillMode: Image.PreserveAspectFit
                 }
-                source: modelData.icon
-                sourceSize: Qt.size(Theme.fontSize*2*Theme.dpr, Theme.fontSize*2*Theme.dpr)
-                fillMode: Image.PreserveAspectFit
             }
             Hit {
                 rev: midrev

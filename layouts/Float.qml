@@ -2,6 +2,7 @@ import QtQuick
 import Quickshell
 import "FloatSides"
 import ".."
+import "../components"
 import "../modules/bar"
 import "../modules/mouse"
 
@@ -50,6 +51,7 @@ Scope { id: root
         BubbleBar {
             width: root.rightW
             height: parent.height
+            collight: Cmds.anyOn && !rightBar.open ? Theme.colPalette : Theme.colBorder
             clip: true
 
             Right {
