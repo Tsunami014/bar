@@ -37,7 +37,6 @@ ColumnLayout { id: root
     Item { Layout.fillHeight: true }
 
     Section {
-        Small { src: Wifi; col: Theme.colPurple }
         Stat { src: Cpu;     col: Theme.colGreen }
         Stat { src: Memory;  col: Theme.colBlue }
     }

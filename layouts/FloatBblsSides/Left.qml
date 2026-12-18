@@ -28,8 +28,8 @@ ColumnLayout { id: root
     }
 
     Section {
-        Btns.LockBtn { Layout.fillWidth: true; txtSize: 1 }
-        Btns.IdleBtn { Layout.fillWidth: true; txtSize: 1 }
+        Chp { src: Wifi; col: Theme.colPurple }
+        Chp { src: BlueTth; col: Theme.colIndigo }
     }
 
     Item { Layout.fillHeight: true }
@@ -43,6 +43,11 @@ ColumnLayout { id: root
     }
 
     Item { Layout.fillHeight: true }
+
+    Section {
+        Btns.LockBtn { Layout.fillWidth: true; txtSize: 1 }
+        Btns.IdleBtn { Layout.fillWidth: true; txtSize: 1 }
+    }
 
     Section {
         Btns.RotBtn { Layout.fillWidth: true; txtSize: 1 }
