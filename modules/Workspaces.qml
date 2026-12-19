@@ -14,6 +14,9 @@ GridLayout { id: wrect
     property int smlDotSze: Theme.fontSize*0.9
     readonly property real fit: horizontal ? Math.min(1, height / dotSze) : 1
 
+    property var activeType: Theme.BublOutline
+    property var inactiveType: Theme.BublFlat
+
     Layout.fillWidth: !horizontal
     Layout.alignment: Qt.AlignHCenter   // without this it sits on the left
     columns: horizontal ? 1000 : 1
@@ -35,7 +38,7 @@ GridLayout { id: wrect
             Layout.preferredHeight: Layout.preferredWidth
             Layout.alignment: wrect.horizontal ? Qt.AlignVCenter : Qt.AlignHCenter
 
-            type: model.isActive? Theme.BublOutline : Theme.BublFlat
+            type: model.isActive ? wrect.activeType : wrect.inactiveType
             padAmnt: 0
             shadowAmnt: model.isActive ? 0.5 : 0.25
             radius: width * Theme.capsuleRound

@@ -23,4 +23,5 @@ Bubble { id: root
         anchors.centerIn: parent
         height: horizontal && parent ? parent.height : implicitHeight
     }
+    property alias ws: ws
 }

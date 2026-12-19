@@ -14,7 +14,7 @@ ColumnLayout { id: root
         text: circ && hovering? src.fullval : ""
         ico: circ && hovering? "" : src.ico
         txtSize: circ && hovering? 0.8 : 1.1
-        group: grpref+"a"
+        group: grpref
         padAmnt: 0.5
         Layout.preferredHeight: circ? width : -1
     }
@@ -32,27 +32,31 @@ ColumnLayout { id: root
         implicitHeight: width
     }
     Small { src: Clock; col: Theme.colOrange; text: Clock.format("hh\nmm"); circ: false }
-    Small { src: Wifi; col: Theme.colPurple }
-    Small { src: BlueTth; col: Theme.colIndigo }
 
     Item { Layout.fillHeight: true }
 
-    TrayBubl { Layout.fillWidth: true; group: grpref+"a" }
+    Tray {
+        Layout.fillWidth: true
+        group: grpref
+        type: Theme.chipBblTyp
+        itemPad: 0.5
+    }
 
     Item { Layout.fillHeight: true }
 
-    WorkspacesBubl { type: Theme.BublOutline }
+    WorkspacesBubl { ws.activeType: Theme.chipBblTyp }
 
     Item { Layout.fillHeight: true }
 
-    component StatB: Stat { group: grpref+"b" }
-    StatB { src: Weather; col: Theme.colYellow }
-    StatB { src: Cpu;     col: Theme.colGreen }
-    StatB { src: Memory;  col: Theme.colBlue }
+    Stat { src: Wifi;    col: Theme.colPurple }
+    Stat { src: BlueTth; col: Theme.colIndigo }
+    Stat { src: Cpu;     col: Theme.colGreen }
+    Stat { src: Memory;  col: Theme.colBlue }
+    Stat { src: Weather; col: Theme.colYellow }
 
     Item { Layout.fillHeight: true }
 
-    Small { src: Battery; group: grpref+"b" }
+    Small { src: Battery }
     ThemeButton {
         ico: true
         txtSize: 1.1

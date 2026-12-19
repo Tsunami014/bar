@@ -11,6 +11,8 @@ GridLayout { id: root
     readonly property bool horizontal: edge === Edges.Top || edge === Edges.Bottom
     property bool delay: true // Whether to delay the popup hover open
 
+    visible: SystemTray.items.values.length > 0
+
     property Reveal rev: null
     property string group: ""
 
