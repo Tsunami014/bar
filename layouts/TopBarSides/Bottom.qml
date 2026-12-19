@@ -29,7 +29,7 @@ RowLayout { id: root
 
     Slidr { src: Brightness; col: Theme.colRed; handlecol: Theme.colOrange }
     Gap {}
-    Slidr { src: Wifi; col: Theme.colPurple; handlecol: Theme.colIndigo }
+    HackLine { Layout.preferredWidth: 0 }
     Gap {}
     Slidr { src: Volume; col: Theme.colIndigo; handlecol: Theme.colBlue }
 
